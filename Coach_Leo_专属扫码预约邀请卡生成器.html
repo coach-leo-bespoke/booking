@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Coach Leo 专属扫码预约邀请卡生成器</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 真实可扫二维码生成引擎 -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            hairline: '#EAE5DC',
+            hairlineDark: '#E5DFD5',
+            gold: '#B89B72',
+            goldMuted: '#C4A77D',
+            charcoal: '#1E1E1E',
+            warmGray: '#7A756D',
+            warmMuted: '#8E8880',
+          },
+          fontFamily: {
+            sans: ['"PingFang SC"', '-apple-system', 'BlinkMacSystemFont', '"Helvetica Neue"', '"Microsoft YaHei"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen selection:bg-gold/20">
+
+  <!-- 顶部粘性极简导航栏 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="text-sm sm:text-base font-semibold tracking-wider text-charcoal truncate">Coach Leo 扫码预约卡</span>
+          <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-cream border border-hairline text-gold font-medium">3:4 极简高定</span>
+        </div>
+        <p class="text-[11px] text-warmMuted truncate">纯白 · 炭黑 · 香槟金 · 微信长按秒识别</p>
+      </div>
+      <button
+        type="button"
+        id="exportBtnTop"
+        class="shrink-0 px-4 py-2 rounded-full bg-charcoal text-white text-xs sm:text-sm font-medium tracking-wide hover:bg-charcoal/90 active:scale-[0.98] transition"
+      >
+        生成高清预约卡 (PNG)
+      </button>
+    </div>
+  </header>
+
+  <!-- 主工作区：移动端上下堆叠，桌面端左右双栏 -->
+  <main class="max-w-6xl mx-auto px-4 py-5 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- 左侧：控制台 -->
+    <section class="lg:col-span-5 space-y-4">
+
+      <!-- 01 模式切换（单码防冲突设计） -->
+      <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-gold tracking-wider">01</span>
+            <h2 class="text-sm font-semibold text-charcoal tracking-wide">卡片模式（单码防冲突）</h2>
+          </div>
+          <span class="text-[11px] text-warmMuted">1 张图只放 1 个码</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-cream border border-hairline">
+          <button
+            type="button"
+            id="modeABtn"
+            class="py-2.5 px-2 rounded-lg text-xs font-medium transition text-center bg-charcoal text-white"
+          >
+            预约表扫码卡 (含微信号)
+          </button>
+          <button
+            type="button"
+            id="modeBBtn"
+            class="py-2.5 px-2 rounded-lg text-xs font-medium transition text-center text-warmGray hover:text-charcoal"
+          >
+            闺蜜转介绍加微卡
+          </button>
+        </div>
+
+        <p class="text-[11.5px] leading-relaxed text-warmGray bg-cream rounded-xl px-3 py-2 border border-hairline">
+          <span class="text-gold font-semibold">防冲突提示：</span>微信长按图片若同时出现 2 个二维码容易识别错乱。发老客/新客用<strong class="text-charcoal font-medium">模式 A</strong>（扫码直填预约表 + 底部醒目微信号）；转发给未加好友的闺蜜可用<strong class="text-charcoal font-medium">模式 B</strong>（扫码直接加你微信）。
+        </p>
+
+        <!-- 模式 B 专属：上传个人微信二维码 -->
+        <div id="modeBWechatUploadBox" class="hidden pt-2 border-t border-hairline space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-charcoal">上传你的真实微信二维码</span>
+            <div class="flex items-center gap-2">
+              <label for="wechatQrFileInput" class="cursor-pointer px-3 py-1.5 rounded-full bg-cream border border-hairlineDark text-xs text-charcoal font-medium hover:border-gold transition">
+                选择二维码图片
+              </label>
+              <button type="button" id="clearWechatQrBtn" class="hidden text-xs text-warmMuted hover:text-charcoal underline">清除</button>
+            </div>
+            <input type="file" id="wechatQrFileInput" accept="image/*" class="hidden" />
+          </div>
+          <p id="wechatQrStatus" class="text-[11px] text-warmMuted">尚未上传个人微信二维码，上传后会自动记住在手机本地。</p>
+        </div>
+      </div>
+
+      <!-- 02 真实品牌 Logo 控制 -->
+      <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-gold tracking-wider">02</span>
+            <h2 class="text-sm font-semibold text-charcoal tracking-wide">真实品牌 Logo（原比例无损）</h2>
+          </div>
+          <label for="logoFileInput" class="cursor-pointer px-3 py-1.5 rounded-full bg-cream border border-hairlineDark text-xs text-charcoal font-medium hover:border-gold transition">
+            上传我的真实 Logo
+          </label>
+          <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+        </div>
+
+        <p id="logoStatusHint" class="text-[11.5px] text-warmGray bg-cream rounded-xl px-3 py-2 border border-hairline">
+          正在自动检测同目录 ./logo.jpg… 手机本地预览可直接点右上角上传，一次上传自动记住。
+        </p>
+
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-warmGray shrink-0">Logo 高度</span>
+          <input
+            type="range"
+            id="logoSizeSlider"
+            min="100"
+            max="300"
+            step="5"
+            value="165"
+            class="flex-1 accent-gold cursor-pointer"
+          />
+          <span id="logoSizeVal" class="text-xs font-medium text-gold w-11 text-right tabular-nums">165px</span>
+          <button
+            type="button"
+            id="logoSizeResetBtn"
+            class="px-2.5 py-1 rounded-full bg-cream border border-hairline text-[11px] text-warmGray hover:border-gold hover:text-charcoal transition"
+          >
+            默认
+          </button>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-warmGray cursor-pointer select-none">
+          <input type="checkbox" id="autoCropCheck" checked class="accent-gold rounded cursor-pointer" />
+          <span>自动裁去 Logo 四周多余白边（保持原比例，视觉更清晰大气）</span>
+        </label>
+      </div>
+
+      <!-- 03 链接与微信号（核心转化信息） -->
+      <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-5 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-gold tracking-wider">03</span>
+          <h2 class="text-sm font-semibold text-charcoal tracking-wide">预约链接与微信联络</h2>
+        </div>
+
+        <div class="space-y-1">
+          <label for="inBookingUrl" class="block text-xs text-warmGray">预约表链接（自动生成真实可扫二维码）</label>
+          <input
+            type="url"
+            id="inBookingUrl"
+            class="w-full px-3 py-2.5 rounded-xl bg-cream border border-hairline text-xs text-charcoal focus:outline-none focus:border-gold focus:bg-white transition"
+            value="https://coach-leo-bespoke.github.io/booking/?view=parent"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label for="inWechatId" class="block text-xs text-warmGray">Coach Leo 微信号（转发给朋友时不会丢失联络方式）</label>
+          <input
+            type="text"
+            id="inWechatId"
+            placeholder="请输入您的微信号，如 Leo_Fitness"
+            class="w-full px-3 py-2.5 rounded-xl bg-cream border border-hairline text-sm font-medium text-charcoal focus:outline-none focus:border-gold focus:bg-white transition"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label for="inBottomNote" class="block text-xs text-warmGray">底部转化引导语</label>
+          <input
+            type="text"
+            id="inBottomNote"
+            class="w-full px-3 py-2 rounded-xl bg-cream border border-hairline text-xs text-charcoal focus:outline-none focus:border-gold focus:bg-white transition"
+            value="未添加好友请先搜微信号添加，填表后发送确认档期"
+          />
+        </div>
+      </div>
+
+      <!-- 04 卡片文案微调 -->
+      <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-5 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-gold tracking-wider">04</span>
+          <h2 class="text-sm font-semibold text-charcoal tracking-wide">卡片文案（实时同步预览）</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="inTitle" class="block text-xs text-warmGray">卡片主标题</label>
+            <input type="text" id="inTitle" value="课前专属评估预约卡" class="w-full px-3 py-2 rounded-xl bg-cream border border-hairline text-xs text-charcoal focus:outline-none focus:border-gold focus:bg-white transition" />
+          </div>
+          <div class="space-y-1">
+            <label for="inSubtitle" class="block text-xs text-warmGray">副标题</label>
+            <input type="text" id="inSubtitle" value="1v1 深度定制 · 同龄双语小团课" class="w-full px-3 py-2 rounded-xl bg-cream border border-hairline text-xs text-charcoal focus:outline-none focus:border-gold focus:bg-white transition" />
+          </div>
+        </div>
+
+        <!-- 3 项编号亮点 -->
+        <div class="space-y-2.5 pt-1">
+          <div class="p-3 rounded-xl bg-cream border border-hairline space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-gold">01</span>
+              <input type="text" id="inH1Title" value="科学体态与体能基线测评" class="flex-1 bg-transparent text-xs font-medium text-charcoal focus:outline-none border-b border-transparent focus:border-gold pb-0.5" />
+            </div>
+            <input type="text" id="inH1Desc" value="排查发育敏感期、体态力线与运动底子" class="w-full bg-transparent text-[11.5px] text-warmGray focus:outline-none border-b border-transparent focus:border-gold pb-0.5" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-cream border border-hairline space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-gold">02</span>
+              <input type="text" id="inH2Title" value="自然双语运动场景互动" class="flex-1 bg-transparent text-xs font-medium text-charcoal focus:outline-none border-b border-transparent focus:border-gold pb-0.5" />
+            </div>
+            <input type="text" id="inH2Desc" value="在规则游戏与挑战中建立自信开口" class="w-full bg-transparent text-[11.5px] text-warmGray focus:outline-none border-b border-transparent focus:border-gold pb-0.5" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-cream border border-hairline space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-gold">03</span>
+              <input type="text" id="inH3Title" value="24h 交付专属一页成长蓝图" class="flex-1 bg-transparent text-xs font-medium text-charcoal focus:outline-none border-b border-transparent focus:border-gold pb-0.5" />
+            </div>
+            <input type="text" id="inH3Desc" value="量身定制下阶段体能进阶与双语路径" class="w-full bg-transparent text-[11.5px] text-warmGray focus:outline-none border-b border-transparent focus:border-gold pb-0.5" />
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label for="inAgeTag" class="block text-xs text-warmGray">适龄与课程标签</label>
+          <input type="text" id="inAgeTag" value="适龄 3.5–12 岁 · 户外双语体能私教" class="w-full px-3 py-2 rounded-xl bg-cream border border-hairline text-xs text-charcoal focus:outline-none focus:border-gold focus:bg-white transition" />
+        </div>
+
+        <div class="space-y-1">
+          <label for="inQrPrompt" class="block text-xs text-warmGray">二维码下方扫码提示（切换模式自动适配）</label>
+          <input type="text" id="inQrPrompt" value="长按识别二维码 · 2 分钟定制评估建档" class="w-full px-3 py-2 rounded-xl bg-cream border border-hairline text-xs text-charcoal focus:outline-none focus:border-gold focus:bg-white transition" />
+        </div>
+      </div>
+
+      <!-- 移动端底部便捷导出按钮 -->
+      <button
+        type="button"
+        id="exportBtnBottom"
+        class="w-full py-3.5 rounded-full bg-charcoal text-white text-sm font-medium tracking-wider hover:bg-charcoal/90 active:scale-[0.99] transition"
+      >
+        生成高清预约卡 (1200×1600 PNG)
+      </button>
+    </section>
+
+    <!-- 右侧：实时 3:4 极简高定卡片预览 -->
+    <section class="lg:col-span-7 flex flex-col items-center">
+      <div class="w-full max-w-[460px] space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs text-warmGray">实时预览（严格 3:4 竖版比例）</span>
+          <span id="previewModeTag" class="text-[11px] text-gold font-medium">模式 A · 预约表扫码卡</span>
+        </div>
+
+        <!-- 模拟 1200×1600 外框（暖米白 #FAF8F5） -->
+        <div class="w-full aspect-[3/4] bg-cream rounded-2xl border border-hairline p-4 sm:p-5 flex items-stretch">
+          <!-- 内部纯白卡片（#FFFFFF + 1px #EAE5DC 极细边框，无重阴影） -->
+          <article class="w-full h-full bg-white rounded-2xl border border-hairline px-5 sm:px-7 py-5 sm:py-6 flex flex-col justify-between">
+
+            <!-- 顶部：真实 Logo + 极简金线 + 标题 -->
+            <div class="flex flex-col items-center text-center">
+              <!-- 真实 Logo -->
+              <img
+                id="previewLogoImg"
+                alt="Leo定制双语体能"
+                class="hidden object-contain mx-auto"
+                style="max-height: 76px; max-width: 72%;"
+              />
+              <!-- 极简文字占位（无盾牌无皇冠） -->
+              <div id="previewLogoFallback" class="py-1">
+                <div class="text-2xl font-bold tracking-tight text-charcoal leading-none">Leo</div>
+                <div class="text-xs font-medium tracking-[0.22em] text-gold mt-1">定制双语体能</div>
+                <div class="text-[9px] tracking-[0.2em] text-warmMuted mt-0.5">BESPOKE BILINGUAL FITNESS</div>
+              </div>
+
+              <!-- 44px × 1.5px 香槟金极简短线 -->
+              <div class="w-11 h-[1.5px] bg-gold rounded-full my-3"></div>
+
+              <h1 id="outTitle" class="text-lg sm:text-[20px] font-semibold tracking-wider text-charcoal leading-snug">
+                课前专属评估预约卡
+              </h1>
+              <p id="outSubtitle" class="text-[11px] sm:text-xs text-warmGray tracking-wide mt-1">
+                1v1 深度定制 · 同龄双语小团课
+              </p>
+            </div>
+
+            <!-- 中部：#FAF8F5 极简圆角亮点框（01 / 02 / 03） -->
+            <div class="bg-cream rounded-xl border border-hairline px-4 py-3 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <span class="text-xs font-semibold text-gold tracking-wider pt-0.5 shrink-0">01</span>
+                <div class="min-w-0">
+                  <div id="outH1Title" class="text-xs font-medium text-charcoal leading-snug">科学体态与体能基线测评</div>
+                  <div id="outH1Desc" class="text-[10.5px] text-warmGray leading-snug mt-0.5">排查发育敏感期、体态力线与运动底子</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-xs font-semibold text-gold tracking-wider pt-0.5 shrink-0">02</span>
+                <div class="min-w-0">
+                  <div id="outH2Title" class="text-xs font-medium text-charcoal leading-snug">自然双语运动场景互动</div>
+                  <div id="outH2Desc" class="text-[10.5px] text-warmGray leading-snug mt-0.5">在规则游戏与挑战中建立自信开口</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-xs font-semibold text-gold tracking-wider pt-0.5 shrink-0">03</span>
+                <div class="min-w-0">
+                  <div id="outH3Title" class="text-xs font-medium text-charcoal leading-snug">24h 交付专属一页成长蓝图</div>
+                  <div id="outH3Desc" class="text-[10.5px] text-warmGray leading-snug mt-0.5">量身定制下阶段体能进阶与双语路径</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-hairline text-center">
+                <span id="outAgeTag" class="text-[10.5px] text-warmMuted tracking-wide">适龄 3.5–12 岁 · 户外双语体能私教</span>
+              </div>
+            </div>
+
+            <!-- 中下部：居中真实二维码区 -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 bg-white rounded-xl border border-hairlineDark p-2 flex items-center justify-center">
+                <canvas id="previewQrCanvas" class="w-full h-full"></canvas>
+                <img id="previewWechatQrImg" alt="Coach Leo 微信二维码" class="hidden w-full h-full object-contain rounded" />
+                <div id="previewWechatQrEmpty" class="hidden text-[10px] text-warmMuted leading-relaxed px-2">
+                  请在左侧上传<br />你的微信二维码
+                </div>
+              </div>
+              <div id="outQrPrompt" class="text-[11.5px] font-medium text-charcoal tracking-wide mt-2">
+                长按识别二维码 · 2 分钟定制评估建档
+              </div>
+              <div id="outShortUrl" class="text-[10px] text-warmMuted tracking-wider mt-0.5">
+                coach-leo-bespoke.github.io/booking/
+              </div>
+            </div>
+
+            <!-- 底部：微信号胶囊 + 极简品牌尾句 -->
+            <div class="space-y-2 text-center">
+              <div class="bg-cream rounded-xl border border-hairlineDark px-3 py-2">
+                <div class="text-xs sm:text-[13px] font-semibold text-charcoal tracking-wide">
+                  <span class="text-gold mr-1">Coach Leo 微信：</span><span id="outWechatId">待填写微信号</span>
+                </div>
+                <div id="outBottomNote" class="text-[10px] text-warmGray mt-0.5 leading-snug">
+                  未添加好友请先搜微信号添加，填表后发送确认档期
+                </div>
+              </div>
+              <div class="text-[10px] text-warmMuted tracking-[0.2em]">
+                因材施炼 · 用双语看世界
+              </div>
+            </div>
+
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 高清 PNG 预览弹窗（适配 iPhone Safari & 微信长按保存） -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-sm p-4 overflow-y-auto items-center justify-center">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-hairline p-4 sm:p-5 space-y-3 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-charcoal tracking-wide">高清预约邀请卡已生成 (1200×1600)</h3>
+        <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-cream text-warmGray hover:text-charcoal flex items-center justify-center text-lg leading-none">&times;</button>
+      </div>
+      <div class="text-xs text-gold bg-cream border border-hairline rounded-xl px-3 py-2 text-center font-medium">
+        长按下方高清图片 → 存储到“照片”即可直接发微信
+      </div>
+      <div class="max-h-[62vh] overflow-y-auto rounded-xl border border-hairline bg-cream p-1.5">
+        <img id="exportedImg" alt="Coach Leo 专属扫码预约邀请卡" class="w-full h-auto block rounded-lg" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="downloadModalBtn" class="py-2.5 rounded-full bg-charcoal text-white text-xs font-medium tracking-wide">
+          下载 PNG 原图
+        </button>
+        <button type="button" id="closeModalBtn2" class="py-2.5 rounded-full bg-cream border border-hairline text-charcoal text-xs font-medium">
+          返回编辑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toastEl" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-3 opacity-0 pointer-events-none z-50 bg-charcoal/90 text-white text-xs px-4 py-2.5 rounded-full transition-all duration-200 max-w-[90vw] text-center"></div>
+
+  <!-- 离屏原生高清渲染画布 (1200×1600px) -->
+  <canvas id="exportCanvas" class="hidden"></canvas>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. 常量与本地存储键（与其它 Leo 工具共用 Logo 尺寸缓存）
+      // =========================================================================
+      const STORAGE_KEYS = {
+        logoSize: 'leo_shared_logo_size',
+        logoDataUrl: 'leo_card_logo_dataurl_v1',
+        wechatQrDataUrl: 'leo_card_wechat_qr_v1',
+        wechatId: 'leo_card_wechat_id_v1'
+      };
+
+      const MODE_PROMPTS = {
+        booking: '长按识别二维码 · 2 分钟定制评估建档',
+        wechat: '长按识别添加 Leo 教练微信 · 获取专属评估预约表'
+      };
+
+      const state = {
+        mode: 'booking', // 'booking' (模式A) | 'wechat' (模式B)
+        bookingUrl: 'https://coach-leo-bespoke.github.io/booking/?view=parent',
+        title: '课前专属评估预约卡',
+        subtitle: '1v1 深度定制 · 同龄双语小团课',
+        h1Title: '科学体态与体能基线测评',
+        h1Desc: '排查发育敏感期、体态力线与运动底子',
+        h2Title: '自然双语运动场景互动',
+        h2Desc: '在规则游戏与挑战中建立自信开口',
+        h3Title: '24h 交付专属一页成长蓝图',
+        h3Desc: '量身定制下阶段体能进阶与双语路径',
+        ageTag: '适龄 3.5–12 岁 · 户外双语体能私教',
+        wechatId: '待填写微信号',
+        bottomNote: '未添加好友请先搜微信号添加，填表后发送确认档期',
+        qrPrompt: MODE_PROMPTS.booking,
+        logoSize: 165,
+        autoCrop: true
+      };
+
+      let rawLogoImg = null;
+      let croppedLogoCanvas = null;
+      let isLogoReady = false;
+      let wechatQrImg = null;
+      let toastTimer = null;
+
+      // =========================================================================
+      // 2. DOM 引用
+      // =========================================================================
+      const modeABtn = document.getElementById('modeABtn');
+      const modeBBtn = document.getElementById('modeBBtn');
+      const modeBWechatUploadBox = document.getElementById('modeBWechatUploadBox');
+      const wechatQrFileInput = document.getElementById('wechatQrFileInput');
+      const clearWechatQrBtn = document.getElementById('clearWechatQrBtn');
+      const wechatQrStatus = document.getElementById('wechatQrStatus');
+
+      const logoFileInput = document.getElementById('logoFileInput');
+      const logoStatusHint = document.getElementById('logoStatusHint');
+      const logoSizeSlider = document.getElementById('logoSizeSlider');
+      const logoSizeVal = document.getElementById('logoSizeVal');
+      const logoSizeResetBtn = document.getElementById('logoSizeResetBtn');
+      const autoCropCheck = document.getElementById('autoCropCheck');
+
+      const previewModeTag = document.getElementById('previewModeTag');
+      const previewLogoImg = document.getElementById('previewLogoImg');
+      const previewLogoFallback = document.getElementById('previewLogoFallback');
+      const previewQrCanvas = document.getElementById('previewQrCanvas');
+      const previewWechatQrImg = document.getElementById('previewWechatQrImg');
+      const previewWechatQrEmpty = document.getElementById('previewWechatQrEmpty');
+
+      const exportCanvas = document.getElementById('exportCanvas');
+      const exportModal = document.getElementById('exportModal');
+      const exportedImg = document.getElementById('exportedImg');
+      const toastEl = document.getElementById('toastEl');
+
+      // =========================================================================
+      // 3. 工具函数：Toast、短网址提取、智能去白边
+      // =========================================================================
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      }
+
+      function getCleanShortUrl(urlStr) {
+        try {
+          const u = new URL(urlStr.trim());
+          let path = u.pathname.replace(/index\.html$/i, '');
+          if (!path.endsWith('/')) path += '/';
+          return `${u.host}${path}`;
+        } catch (err) {
+          return String(urlStr || '').replace(/^https?:\/\//i, '').split('?')[0] || 'coach-leo-bespoke.github.io/booking/';
+        }
+      }
+
+      function clampLogoSize(val) {
+        const n = Number(val);
+        if (isNaN(n)) return 165;
+        return Math.min(300, Math.max(100, Math.round(n / 5) * 5));
+      }
+
+      // 自动裁去 Logo 四周纯白/近白留白（100% 保持原比例不变形）
+      function buildCroppedLogoCanvas(img) {
+        try {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          if (!w || !h) return null;
+          const tmp = document.createElement('canvas');
+          tmp.width = w;
+          tmp.height = h;
+          const tctx = tmp.getContext('2d');
+          tctx.fillStyle = '#FFFFFF';
+          tctx.fillRect(0, 0, w, h);
+          tctx.drawImage(img, 0, 0);
+
+          const data = tctx.getImageData(0, 0, w, h).data;
+          let minX = w, minY = h, maxX = 0, maxY = 0;
+          let found = false;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+              if (a > 20 && (r < 245 || g < 245 || b < 245)) {
+                if (x < minX) minX = x;
+                if (y < minY) minY = y;
+                if (x > maxX) maxX = x;
+                if (y > maxY) maxY = y;
+                found = true;
+              }
+            }
+          }
+          if (!found) return null;
+
+          const pad = Math.round(Math.max(w, h) * 0.015);
+          const sx = Math.max(0, minX - pad);
+          const sy = Math.max(0, minY - pad);
+          const sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
+          const sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
+
+          const out = document.createElement('canvas');
+          out.width = sw;
+          out.height = sh;
+          out.getContext('2d').drawImage(tmp, sx, sy, sw, sh, 0, 0, sw, sh);
+          return out;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // =========================================================================
+      // 4. Logo 加载与缩放联动
+      // =========================================================================
+      function applyLogoSize(sizePx, persist) {
+        state.logoSize = clampLogoSize(sizePx);
+        logoSizeSlider.value = String(state.logoSize);
+        logoSizeVal.textContent = `${state.logoSize}px`;
+        // 预览卡宽约 420px，按比例映射高度
+        const previewH = Math.round(state.logoSize * 0.44);
+        previewLogoImg.style.maxHeight = `${previewH}px`;
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEYS.logoSize, String(state.logoSize)); } catch (err) {}
+        }
+      }
+
+      function refreshPreviewLogo() {
+        if (!isLogoReady || !rawLogoImg) {
+          previewLogoImg.classList.add('hidden');
+          previewLogoFallback.classList.remove('hidden');
+          return;
+        }
+        previewLogoFallback.classList.add('hidden');
+        previewLogoImg.classList.remove('hidden');
+        if (state.autoCrop && croppedLogoCanvas) {
+          try {
+            previewLogoImg.src = croppedLogoCanvas.toDataURL('image/png');
+            return;
+          } catch (err) {}
+        }
+        previewLogoImg.src = rawLogoImg.src;
+      }
+
+      function loadLogoFromSource(src, desc) {
+        const loader = new Image();
+        if (src.indexOf('http') === 0) loader.crossOrigin = 'anonymous';
+        loader.onload = function () {
+          if (loader.naturalWidth > 0) {
+            rawLogoImg = loader;
+            isLogoReady = true;
+            croppedLogoCanvas = buildCroppedLogoCanvas(loader);
+            refreshPreviewLogo();
+            logoStatusHint.textContent = croppedLogoCanvas
+              ? `✓ 已加载真实 Logo（${desc}），导出高清图 100% 原比例包含。`
+              : `✓ 已显示 Logo（${desc}）。若本地双击导出受限，点右上角上传一次即可永久记住。`;
+          }
+        };
+        loader.onerror = function () {
+          if (desc === '同目录 ./logo.jpg') {
+            isLogoReady = false;
+            refreshPreviewLogo();
+            logoStatusHint.textContent = '未检测到同目录 ./logo.jpg，请点击「上传我的真实 Logo」选择 logo.jpg（自动记住）。';
+          }
+        };
+        loader.src = src;
+      }
+
+      logoFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const dataUrl = ev.target.result;
+          try { localStorage.setItem(STORAGE_KEYS.logoDataUrl, dataUrl); } catch (err) {}
+          loadLogoFromSource(dataUrl, '已记住本地真实 Logo');
+          showToast('真实 Logo 已载入并自动记住');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      logoSizeSlider.addEventListener('input', function () {
+        applyLogoSize(this.value, true);
+      });
+
+      logoSizeResetBtn.addEventListener('click', function () {
+        applyLogoSize(165, true);
+        showToast('Logo 高度已恢复默认 (165px)');
+      });
+
+      autoCropCheck.addEventListener('change', function () {
+        state.autoCrop = this.checked;
+        refreshPreviewLogo();
+      });
+
+      // =========================================================================
+      // 5. 真实可扫二维码渲染（纯 Canvas 像素绘制 + 4 模块留白静区）
+      // =========================================================================
+      function drawQrMatrixToCanvas(ctx, text, x, y, sizePx) {
+        if (typeof window.qrcode !== 'function') return;
+        const qr = window.qrcode(0, 'M');
+        qr.addData(text || 'https://coach-leo-bespoke.github.io/booking/?view=parent');
+        qr.make();
+
+        const count = qr.getModuleCount();
+        const quiet = 4; // 标准 4 模块留白静区，确保微信长按秒识别
+        const totalModules = count + quiet * 2;
+        const cell = sizePx / totalModules;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x, y, sizePx, sizePx);
+
+        ctx.fillStyle = '#1E1E1E';
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              const px = Math.floor(x + (c + quiet) * cell);
+              const py = Math.floor(y + (r + quiet) * cell);
+              const pw = Math.ceil(cell);
+              ctx.fillRect(px, py, pw, pw);
+            }
+          }
+        }
+      }
+
+      function renderPreviewQr() {
+        if (state.mode === 'booking') {
+          previewQrCanvas.classList.remove('hidden');
+          previewWechatQrImg.classList.add('hidden');
+          previewWechatQrEmpty.classList.add('hidden');
+
+          const dpr = window.devicePixelRatio || 2;
+          const size = 240;
+          previewQrCanvas.width = size * dpr;
+          previewQrCanvas.height = size * dpr;
+          const ctx = previewQrCanvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawQrMatrixToCanvas(ctx, state.bookingUrl.trim(), 0, 0, size);
+        } else {
+          previewQrCanvas.classList.add('hidden');
+          if (wechatQrImg && wechatQrImg.naturalWidth > 0) {
+            previewWechatQrImg.src = wechatQrImg.src;
+            previewWechatQrImg.classList.remove('hidden');
+            previewWechatQrEmpty.classList.add('hidden');
+          } else {
+            previewWechatQrImg.classList.add('hidden');
+            previewWechatQrEmpty.classList.remove('hidden');
+          }
+        }
+      }
+
+      // 个人微信二维码上传（模式 B）
+      function loadWechatQr(dataUrl) {
+        const img = new Image();
+        img.onload = function () {
+          wechatQrImg = img;
+          clearWechatQrBtn.classList.remove('hidden');
+          wechatQrStatus.textContent = '✓ 已加载你的真实微信二维码（已自动记住）。';
+          renderPreviewQr();
+        };
+        img.src = dataUrl;
+      }
+
+      wechatQrFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const dataUrl = ev.target.result;
+          try { localStorage.setItem(STORAGE_KEYS.wechatQrDataUrl, dataUrl); } catch (err) {}
+          loadWechatQr(dataUrl);
+          showToast('个人微信二维码已载入并记住');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearWechatQrBtn.addEventListener('click', function () {
+        wechatQrImg = null;
+        try { localStorage.removeItem(STORAGE_KEYS.wechatQrDataUrl); } catch (err) {}
+        clearWechatQrBtn.classList.add('hidden');
+        wechatQrStatus.textContent = '已清除微信二维码，可重新上传。';
+        renderPreviewQr();
+      });
+
+      // =========================================================================
+      // 6. 模式切换 & 表单双向实时同步
+      // =========================================================================
+      function setMode(newMode) {
+        state.mode = newMode;
+        const isBooking = newMode === 'booking';
+
+        modeABtn.className = isBooking
+          ? 'py-2.5 px-2 rounded-lg text-xs font-medium transition text-center bg-charcoal text-white'
+          : 'py-2.5 px-2 rounded-lg text-xs font-medium transition text-center text-warmGray hover:text-charcoal';
+        modeBBtn.className = !isBooking
+          ? 'py-2.5 px-2 rounded-lg text-xs font-medium transition text-center bg-charcoal text-white'
+          : 'py-2.5 px-2 rounded-lg text-xs font-medium transition text-center text-warmGray hover:text-charcoal';
+
+        modeBWechatUploadBox.classList.toggle('hidden', isBooking);
+        previewModeTag.textContent = isBooking ? '模式 A · 预约表扫码卡' : '模式 B · 闺蜜转介绍加微卡';
+
+        // 自动切换默认提示语
+        state.qrPrompt = isBooking ? MODE_PROMPTS.booking : MODE_PROMPTS.wechat;
+        document.getElementById('inQrPrompt').value = state.qrPrompt;
+
+        syncPreviewTexts();
+        renderPreviewQr();
+      }
+
+      modeABtn.addEventListener('click', () => setMode('booking'));
+      modeBBtn.addEventListener('click', () => setMode('wechat'));
+
+      function syncPreviewTexts() {
+        document.getElementById('outTitle').textContent = state.title || '课前专属评估预约卡';
+        document.getElementById('outSubtitle').textContent = state.subtitle || '';
+        document.getElementById('outH1Title').textContent = state.h1Title || '';
+        document.getElementById('outH1Desc').textContent = state.h1Desc || '';
+        document.getElementById('outH2Title').textContent = state.h2Title || '';
+        document.getElementById('outH2Desc').textContent = state.h2Desc || '';
+        document.getElementById('outH3Title').textContent = state.h3Title || '';
+        document.getElementById('outH3Desc').textContent = state.h3Desc || '';
+        document.getElementById('outAgeTag').textContent = state.ageTag || '';
+        document.getElementById('outQrPrompt').textContent = state.qrPrompt || '';
+        document.getElementById('outShortUrl').textContent = getCleanShortUrl(state.bookingUrl);
+        document.getElementById('outWechatId').textContent = state.wechatId.trim() || '待填写微信号';
+        document.getElementById('outBottomNote').textContent = state.bottomNote || '';
+      }
+
+      const inputBindings = [
+        ['inBookingUrl', 'bookingUrl', true],
+        ['inWechatId', 'wechatId', false],
+        ['inBottomNote', 'bottomNote', false],
+        ['inTitle', 'title', false],
+        ['inSubtitle', 'subtitle', false],
+        ['inH1Title', 'h1Title', false],
+        ['inH1Desc', 'h1Desc', false],
+        ['inH2Title', 'h2Title', false],
+        ['inH2Desc', 'h2Desc', false],
+        ['inH3Title', 'h3Title', false],
+        ['inH3Desc', 'h3Desc', false],
+        ['inAgeTag', 'ageTag', false],
+        ['inQrPrompt', 'qrPrompt', false]
+      ];
+
+      inputBindings.forEach(([id, key, refreshQr]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          state[key] = this.value;
+          if (key === 'wechatId') {
+            try { localStorage.setItem(STORAGE_KEYS.wechatId, this.value); } catch (err) {}
+          }
+          syncPreviewTexts();
+          if (refreshQr) renderPreviewQr();
+        });
+      });
+
+      // =========================================================================
+      // 7. 原生 HTML5 Canvas 2D 高清导出引擎（1200×1600px · 零截断零错位）
+      // =========================================================================
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function wrapLines(ctx, text, maxW) {
+        const tokens = String(text || '').match(/[A-Za-z0-9]+(?:[.\-\/'][A-Za-z0-9]+)*|\n|./g) || [];
+        const lines = [];
+        let cur = '';
+        const noStartPunc = /^[，。、；：！？）】》”’,.!?;:)\]]$/;
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          if (tok === '\n') {
+            lines.push(cur.trimEnd());
+            cur = '';
+            continue;
+          }
+          const test = cur + tok;
+          if (ctx.measureText(test).width > maxW && cur.length > 0 && !noStartPunc.test(tok)) {
+            lines.push(cur.trimEnd());
+            cur = tok === ' ' ? '' : tok;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur.trimEnd()) lines.push(cur.trimEnd());
+        return lines.length ? lines : [''];
+      }
+
+      function drawHighResCard(includeLogo) {
+        const W = 1200;
+        const H = 1600;
+        exportCanvas.width = W;
+        exportCanvas.height = H;
+        const ctx = exportCanvas.getContext('2d');
+
+        const SANS = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif';
+
+        // 1. 外层暖米白底色
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. 内层纯白圆角主卡片（极细 #EAE5DC 边框，零重阴影）
+        const cardX = 52;
+        const cardY = 52;
+        const cardW = W - cardX * 2; // 1096
+        const cardH = H - cardY * 2; // 1496
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#EAE5DC';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const padX = 76;
+        const contentX = cardX + padX;
+        const contentW = cardW - padX * 2; // 944
+
+        // --- 测量顶部 Logo 高度 ---
+        const logoSource = includeLogo && isLogoReady
+          ? ((state.autoCrop && croppedLogoCanvas) ? croppedLogoCanvas : rawLogoImg)
+          : null;
+        let logoW = 0;
+        let logoH = 0;
+        if (logoSource) {
+          const sw = logoSource.naturalWidth || logoSource.width;
+          const sh = logoSource.naturalHeight || logoSource.height;
+          if (sw > 0 && sh > 0) {
+            const maxH = Math.min(220, Math.max(95, Math.round(state.logoSize * 0.92)));
+            const maxW = Math.min(contentW * 0.78, Math.round(maxH * 2.5));
+            const ratio = Math.min(maxW / sw, maxH / sh);
+            logoW = Math.round(sw * ratio);
+            logoH = Math.round(sh * ratio);
+          }
+        }
+        const logoBlockH = logoW > 0 ? logoH : 112;
+
+        // --- 预测量 3 条亮点高度 ---
+        const highlights = [
+          { num: '01', title: state.h1Title, desc: state.h1Desc },
+          { num: '02', title: state.h2Title, desc: state.h2Desc },
+          { num: '03', title: state.h3Title, desc: state.h3Desc }
+        ];
+        ctx.font = `400 23px ${SANS}`;
+        highlights.forEach((item) => {
+          item.descLines = wrapLines(ctx, item.desc, contentW - 140);
+        });
+        const hlInnerH = highlights.reduce((acc, it) => acc + 34 + it.descLines.length * 32 + 24, 0) + 56;
+        const hlBoxH = Math.max(296, hlInnerH);
+
+        // --- 固定区域尺寸 ---
+        const headerRestH = 148; // 金线 + 标题 + 副标题
+        const qrFrameSize = 296;
+        const qrTextH = 84;
+        const wechatPillH = 136;
+        const taglineH = 44;
+
+        // 动态分配上下留白，确保任何 Logo 尺寸都严格落在 1200×1600 内且呼吸感极佳
+        const usedH = logoBlockH + headerRestH + hlBoxH + qrFrameSize + qrTextH + wechatPillH + taglineH;
+        const remainH = Math.max(120, cardH - usedH);
+        const topPad = Math.round(remainH * 0.19);
+        const gap1 = Math.round(remainH * 0.17);
+        const gap2 = Math.round(remainH * 0.20);
+        const gap3 = Math.round(remainH * 0.18);
+        const gap4 = Math.round(remainH * 0.11);
+
+        let y = cardY + topPad;
+
+        // =====================================================================
+        // A. 顶部：真实 Logo + 香槟金短线 + 主副标题
+        // =====================================================================
+        ctx.textAlign = 'center';
+        if (logoSource && logoW > 0) {
+          ctx.drawImage(logoSource, Math.round((W - logoW) / 2), y, logoW, logoH);
+          y += logoH;
+        } else {
+          ctx.fillStyle = '#1E1E1E';
+          ctx.font = `700 56px ${SANS}`;
+          ctx.fillText('Leo', W / 2, y + 48);
+          ctx.fillStyle = '#B89B72';
+          ctx.font = `500 24px ${SANS}`;
+          ctx.fillText('定 制 双 语 体 能', W / 2, y + 84);
+          ctx.fillStyle = '#8E8880';
+          ctx.font = `400 15px ${SANS}`;
+          ctx.fillText('B E S P O K E   B I L I N G U A L   F I T N E S S', W / 2, y + 108);
+          y += 112;
+        }
+
+        // 44px × 1.5px 比例映射 -> 84px × 3px 香槟金短线
+        y += 28;
+        drawRoundedRect(ctx, (W - 84) / 2, y, 84, 3, 1.5);
+        ctx.fillStyle = '#B89B72';
+        ctx.fill();
+
+        y += 56;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1E1E1E';
+        ctx.font = `600 44px ${SANS}`;
+        ctx.fillText(state.title || '课前专属评估预约卡', W / 2, y);
+
+        y += 42;
+        ctx.fillStyle = '#7A756D';
+        ctx.font = `400 25px ${SANS}`;
+        ctx.fillText(state.subtitle || '', W / 2, y);
+
+        // =====================================================================
+        // B. 中部：#FAF8F5 极简亮点框（01 / 02 / 03 + 适龄标签）
+        // =====================================================================
+        y += gap1;
+        drawRoundedRect(ctx, contentX, y, contentW, hlBoxH, 24);
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fill();
+        ctx.strokeStyle = '#EAE5DC';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        let iy = y + 48;
+        highlights.forEach((it) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#B89B72';
+          ctx.font = `600 26px ${SANS}`;
+          ctx.fillText(it.num, contentX + 40, iy);
+
+          ctx.fillStyle = '#1E1E1E';
+          ctx.font = `600 27px ${SANS}`;
+          ctx.fillText(it.title || '', contentX + 96, iy);
+
+          iy += 34;
+          ctx.fillStyle = '#7A756D';
+          ctx.font = `400 23px ${SANS}`;
+          it.descLines.forEach((line) => {
+            ctx.fillText(line, contentX + 96, iy);
+            iy += 32;
+          });
+          iy += 22;
+        });
+
+        // 框内底部分隔线与适龄标签
+        const tagLineY = y + hlBoxH - 58;
+        ctx.strokeStyle = '#EAE5DC';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(contentX + 36, tagLineY);
+        ctx.lineTo(contentX + contentW - 36, tagLineY);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#8E8880';
+        ctx.font = `400 22px ${SANS}`;
+        ctx.fillText(state.ageTag || '', W / 2, tagLineY + 37);
+
+        y += hlBoxH + gap2;
+
+        // =====================================================================
+        // C. 中下部：居中真实二维码区（模式 A 或 模式 B）
+        // =====================================================================
+        const qrX = Math.round((W - qrFrameSize) / 2);
+        drawRoundedRect(ctx, qrX, y, qrFrameSize, qrFrameSize, 24);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#E5DFD5';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const innerPad = 18;
+        const qrInnerSize = qrFrameSize - innerPad * 2;
+        if (state.mode === 'booking') {
+          drawQrMatrixToCanvas(ctx, state.bookingUrl.trim(), qrX + innerPad, y + innerPad, qrInnerSize);
+        } else if (wechatQrImg && wechatQrImg.naturalWidth > 0) {
+          const ratio = Math.min(qrInnerSize / wechatQrImg.naturalWidth, qrInnerSize / wechatQrImg.naturalHeight);
+          const dw = Math.round(wechatQrImg.naturalWidth * ratio);
+          const dh = Math.round(wechatQrImg.naturalHeight * ratio);
+          ctx.drawImage(
+            wechatQrImg,
+            qrX + Math.round((qrFrameSize - dw) / 2),
+            y + Math.round((qrFrameSize - dh) / 2),
+            dw,
+            dh
+          );
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#8E8880';
+          ctx.font = `400 22px ${SANS}`;
+          ctx.fillText('请先上传微信二维码', W / 2, y + qrFrameSize / 2 + 8);
+        }
+
+        y += qrFrameSize + 44;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1E1E1E';
+        ctx.font = `500 25px ${SANS}`;
+        ctx.fillText(state.qrPrompt || '', W / 2, y);
+
+        y += 34;
+        ctx.fillStyle = '#8E8880';
+        ctx.font = `400 21px ${SANS}`;
+        ctx.fillText(getCleanShortUrl(state.bookingUrl), W / 2, y);
+
+        // =====================================================================
+        // D. 底部：微信号联络胶囊 + 极简尾句
+        // =====================================================================
+        y += gap3;
+        drawRoundedRect(ctx, contentX, y, contentW, wechatPillH, 22);
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fill();
+        ctx.strokeStyle = '#E5DFD5';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // 拼接居中渲染：香槟金前缀 + 炭黑加粗微信号
+        const prefixText = 'Coach Leo 微信：';
+        const wechatVal = state.wechatId.trim() || '待填写微信号';
+        ctx.font = `600 30px ${SANS}`;
+        const pw = ctx.measureText(prefixText).width;
+        const vw = ctx.measureText(wechatVal).width;
+        const startX = (W - (pw + vw)) / 2;
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#B89B72';
+        ctx.fillText(prefixText, startX, y + 58);
+        ctx.fillStyle = '#1E1E1E';
+        ctx.fillText(wechatVal, startX + pw, y + 58);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#7A756D';
+        ctx.font = `400 21px ${SANS}`;
+        const noteLines = wrapLines(ctx, state.bottomNote, contentW - 60);
+        ctx.fillText(noteLines[0] || '', W / 2, y + 102);
+
+        y += wechatPillH + gap4 + 26;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#8E8880';
+        ctx.font = `400 22px ${SANS}`;
+        ctx.fillText('因 材 施 炼  ·  用 双 语 看 世 界', W / 2, Math.min(cardY + cardH - 36, y));
+      }
+
+      function handleExportPng() {
+        if (state.mode === 'wechat' && (!wechatQrImg || !wechatQrImg.naturalWidth)) {
+          showToast('当前为加微卡模式，请先上传你的个人微信二维码');
+          return;
+        }
+        let dataUrl = '';
+        try {
+          drawHighResCard(true);
+          dataUrl = exportCanvas.toDataURL('image/png');
+        } catch (err) {
+          drawHighResCard(false);
+          dataUrl = exportCanvas.toDataURL('image/png');
+          showToast('本地直接打开受限，点左侧「上传我的真实 Logo」后重导出即可带 Logo');
+        }
+
+        exportedImg.src = dataUrl;
+        exportModal.classList.remove('hidden');
+        exportModal.classList.add('flex');
+
+        // 同步触发下载（桌面端直接落盘，手机端可直接在弹窗长按存相册）
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = state.mode === 'booking'
+          ? 'CoachLeo_课前专属评估预约卡.png'
+          : 'CoachLeo_闺蜜转介绍加微卡.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      document.getElementById('exportBtnTop').addEventListener('click', handleExportPng);
+      document.getElementById('exportBtnBottom').addEventListener('click', handleExportPng);
+
+      function closeExportModal() {
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+      }
+      document.getElementById('closeModalBtn').addEventListener('click', closeExportModal);
+      document.getElementById('closeModalBtn2').addEventListener('click', closeExportModal);
+      document.getElementById('downloadModalBtn').addEventListener('click', function () {
+        if (!exportedImg.src) return;
+        const a = document.createElement('a');
+        a.href = exportedImg.src;
+        a.download = state.mode === 'booking'
+          ? 'CoachLeo_课前专属评估预约卡.png'
+          : 'CoachLeo_闺蜜转介绍加微卡.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('已触发下载，手机端也可直接长按图片存相册');
+      });
+
+      // =========================================================================
+      // 8. 初始化（恢复本地缓存的微信号、Logo 与二维码）
+      // =========================================================================
+      try {
+        const savedSize = localStorage.getItem(STORAGE_KEYS.logoSize);
+        if (savedSize) state.logoSize = clampLogoSize(savedSize);
+
+        const savedWechat = localStorage.getItem(STORAGE_KEYS.wechatId);
+        if (savedWechat) {
+          state.wechatId = savedWechat;
+          document.getElementById('inWechatId').value = savedWechat;
+        }
+
+        const savedWechatQr = localStorage.getItem(STORAGE_KEYS.wechatQrDataUrl);
+        if (savedWechatQr) loadWechatQr(savedWechatQr);
+
+        const savedLogo = localStorage.getItem(STORAGE_KEYS.logoDataUrl);
+        if (savedLogo) {
+          loadLogoFromSource(savedLogo, '已记住本地真实 Logo');
+        } else {
+          loadLogoFromSource('./logo.jpg', '同目录 ./logo.jpg');
+        }
+      } catch (err) {
+        loadLogoFromSource('./logo.jpg', '同目录 ./logo.jpg');
+      }
+
+      applyLogoSize(state.logoSize, false);
+      syncPreviewTexts();
+      renderPreviewQr();
+    })();
+  </script>
+</body>
+</html>
