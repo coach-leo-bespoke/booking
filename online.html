@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Leo 教练 · 线上深度定制体能｜课前评估建档表</title>
+  <title>Leo 4D 青少年科学体能体系｜课前评估建档表</title>
   <style>
     /* ==========================================================================
-       1. 品牌视觉系统（极简高端杂志风 · 低饱和轻奢配色）
+       1. 品牌视觉系统（米白暖金极简杂志风 · 与 Leo 4D 全套海报同源）
        ========================================================================== */
     :root {
       --bg-page: #F7F6F3;
@@ -21,6 +21,9 @@
       --gold: #A88D6B;
       --gold-deep: #8C7252;
       --gold-soft: #F5EFE6;
+      --warn-bg: #FFF9EC;
+      --warn-border: #E3B86A;
+      --warn-ink: #8A5A10;
       --error-border: #D64545;
       --error-bg: #FFF5F5;
       --error-ink: #C53030;
@@ -158,7 +161,7 @@
     .editorial-header {
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
-      padding: 34px 20px 28px;
+      padding: 32px 20px 26px;
       text-align: center;
     }
 
@@ -168,7 +171,7 @@
       width: 48px;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
 
     .editorial-inner {
@@ -178,45 +181,48 @@
 
     .brand-title {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--ink-primary);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       margin: 0;
       line-height: 1.35;
     }
 
     .brand-en {
-      margin: 10px 0 0;
-      font-size: 11px;
+      margin: 8px 0 0;
+      font-size: 10.5px;
       font-weight: 500;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.2em;
       color: var(--gold);
       text-transform: uppercase;
     }
 
-    .brand-slogan {
-      font-family: var(--font-serif);
-      font-size: 14.5px;
+    .brand-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      font-size: 12px;
       font-weight: 600;
-      color: var(--ink-primary);
-      letter-spacing: 0.16em;
-      margin: 14px 0 0;
+      letter-spacing: 0.06em;
     }
 
     .header-rule {
       width: 36px;
       height: 1px;
       background: var(--gold);
-      margin: 16px auto 14px;
-      opacity: 0.8;
+      margin: 16px auto 13px;
+      opacity: 0.75;
     }
 
     .header-intro {
       margin: 0;
       font-size: 12.5px;
       color: var(--ink-secondary);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       line-height: 1.65;
     }
 
@@ -265,14 +271,13 @@
 
     .section-en {
       font-size: 10px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--ink-muted);
       text-transform: uppercase;
       margin-left: auto;
       text-align: right;
     }
 
-    /* 题卡包裹与漏填报错态 */
     .field-group {
       margin-bottom: 18px;
       padding: 12px;
@@ -332,7 +337,7 @@
     }
 
     .field-subhint {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
       margin: -2px 0 10px;
       line-height: 1.5;
@@ -365,7 +370,24 @@
       margin: 12px 0 8px;
     }
 
-    /* 行内红字报错提示 */
+    /* 猛长期关节痛实时安全提示框 */
+    .safety-alert-box {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .safety-alert-box.visible {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
     .error-hint {
       display: none;
       margin-top: 8px;
@@ -395,7 +417,7 @@
       display: inline-flex;
     }
 
-    /* 输入框（16px 防止 iOS 微信自动放大页面） */
+    /* 输入框（16px 防止 iOS 微信自动放大） */
     .text-input,
     .date-input,
     .textarea-input {
@@ -417,7 +439,7 @@
     .text-input::placeholder,
     .textarea-input::placeholder {
       color: #ABA59C;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .text-input:focus,
@@ -436,12 +458,12 @@
     }
 
     .textarea-input {
-      min-height: 96px;
+      min-height: 84px;
       resize: vertical;
       line-height: 1.55;
     }
 
-    /* 双栏输入框（身高/体重） */
+    /* 双栏输入框（身高/体重、父母身高） */
     .dual-inputs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -466,7 +488,7 @@
       pointer-events: none;
     }
 
-    /* 2 列单选卡片（性别） */
+    /* 2 列单选卡片 */
     .segmented-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -505,7 +527,7 @@
       box-shadow: 0 4px 12px rgba(26, 26, 26, 0.14);
     }
 
-    /* 快捷点选芯片（Q5/Q6/Q8） */
+    /* 快捷点选芯片 */
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -517,7 +539,7 @@
       align-items: center;
       justify-content: center;
       min-height: 38px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 500;
@@ -547,22 +569,14 @@
       color: #FFFFFF;
     }
 
-    .sport-freq-section {
-      transition: opacity 0.22s ease;
+    .chip-btn.is-alert.active {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
+      font-weight: 600;
     }
 
-    .sport-freq-section.is-disabled {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .sub-input-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* 单选/多选精致卡片列表 */
+    /* 单选/多选卡片列表 */
     .option-stack {
       display: flex;
       flex-direction: column;
@@ -655,7 +669,7 @@
       font-weight: 500;
     }
 
-    /* 2 列器材多选网格（Q12） */
+    /* 2 列器材多选网格 */
     .equip-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -779,7 +793,7 @@
       font-family: var(--font-serif);
       font-size: 14.5px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--ink-primary);
       margin: 0 0 6px;
     }
@@ -792,7 +806,7 @@
     }
 
     /* ==========================================================================
-       7. 结果预览弹窗（900px 高清长图 + 微信长按一步直发优化）
+       7. 结果预览弹窗（三步转化闭环 + 900px 高清长图）
        ========================================================================== */
     .modal-overlay {
       position: fixed;
@@ -861,7 +875,7 @@
       color: #FFFFFF;
       border-radius: 14px;
       padding: 13px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       text-align: center;
       border: 1.5px solid var(--gold);
       box-shadow: 0 6px 18px rgba(26, 26, 26, 0.16);
@@ -878,7 +892,7 @@
     }
 
     .guide-headline {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: #F7E8D0;
       line-height: 1.45;
@@ -892,31 +906,11 @@
       margin: 0;
     }
 
-    .result-img-frame {
-      background: #FFFFFF;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(26, 26, 26, 0.08);
-      margin-bottom: 16px;
-    }
-
-    /* 显式放开微信原生图片长按呼出菜单权限 */
-    #resultCardImg {
-      display: block;
-      width: 100%;
-      height: auto;
-      -webkit-touch-callout: default !important;
-      -webkit-user-select: auto !important;
-      user-select: auto !important;
-      pointer-events: auto !important;
-      touch-action: auto !important;
-    }
-
     .modal-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-bottom: 14px;
     }
 
     .btn-gold {
@@ -936,10 +930,10 @@
 
     .btn-secondary {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       border: 1px solid var(--gold);
       border-radius: var(--radius-pill);
-      padding: 11px 18px;
+      padding: 10px 18px;
       font-family: var(--font-sans);
       font-size: 14px;
       font-weight: 600;
@@ -950,7 +944,7 @@
 
     .btn-tertiary {
       width: 100%;
-      min-height: 44px;
+      min-height: 42px;
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       padding: 10px 18px;
@@ -960,6 +954,44 @@
       color: var(--ink-secondary);
       background: #FFFFFF;
       cursor: pointer;
+    }
+
+    .result-img-frame {
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(26, 26, 26, 0.08);
+      margin-bottom: 14px;
+    }
+
+    #resultCardImg {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-touch-callout: default !important;
+      -webkit-user-select: auto !important;
+      user-select: auto !important;
+      pointer-events: auto !important;
+      touch-action: auto !important;
+    }
+
+    .next-step-card {
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+    }
+
+    .next-step-title {
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+      font-size: 13px;
     }
 
     #cardCanvas {
@@ -982,7 +1014,7 @@
     </div>
   </header>
 
-  <!-- 顶部高对比度提示横幅 -->
+  <!-- 顶部提示横幅 -->
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <!-- 纯文字极简杂志页眉 -->
@@ -990,17 +1022,17 @@
     <div class="editorial-inner">
       <h1 class="brand-title" id="brandTitle"></h1>
       <p class="brand-en" id="brandEn"></p>
-      <p class="brand-slogan" id="brandSlogan"></p>
+      <div class="brand-pill" id="brandPill"></div>
       <div class="header-rule"></div>
       <p class="header-intro" id="headerIntro"></p>
     </div>
   </section>
 
-  <!-- 主表单内容 -->
+  <!-- 主表单 -->
   <main class="page-shell">
     <form id="onlineBookingForm" novalidate>
 
-      <!-- ================= 模块 01｜基础档案 ================= -->
+      <!-- ================= 模块 01｜基础与 PHV 发育档案 ================= -->
       <section class="section-card">
         <div class="section-head">
           <span class="section-num">01</span>
@@ -1041,21 +1073,50 @@
           <div class="field-label-row">
             <span class="field-label" id="qLabel04"></span>
           </div>
+          <div class="field-subhint" id="qSubhint04"></div>
           <div class="dual-inputs">
             <div class="unit-box">
-              <input type="number" inputmode="decimal" id="childHeight" class="text-input" placeholder="如 132" />
+              <input type="number" inputmode="decimal" id="childHeight" class="text-input" placeholder="如 145" />
               <span class="unit-tag">cm</span>
             </div>
             <div class="unit-box">
-              <input type="number" inputmode="decimal" id="childWeight" class="text-input" placeholder="如 28" />
+              <input type="number" inputmode="decimal" id="childWeight" class="text-input" placeholder="如 36" />
               <span class="unit-tag">kg</span>
             </div>
           </div>
           <div class="error-hint" id="err-q4"></div>
         </div>
+
+        <!-- Q5: PHV 父母身高 -->
+        <div class="field-group" id="group-q5">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel05"></span>
+          </div>
+          <div class="field-subhint" id="qSubhint05"></div>
+          <div class="dual-inputs">
+            <div class="unit-box">
+              <input type="number" inputmode="decimal" id="fatherHeight" class="text-input" placeholder="爸爸 如 176" />
+              <span class="unit-tag">cm</span>
+            </div>
+            <div class="unit-box">
+              <input type="number" inputmode="decimal" id="motherHeight" class="text-input" placeholder="妈妈 如 162" />
+              <span class="unit-tag">cm</span>
+            </div>
+          </div>
+          <div class="error-hint" id="err-q5"></div>
+        </div>
+
+        <!-- Q6: 近半年长高幅度 -->
+        <div class="field-group" id="group-q6">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel06"></span>
+          </div>
+          <div class="chip-wrap" id="growthRateContainer"></div>
+          <div class="error-hint" id="err-q6"></div>
+        </div>
       </section>
 
-      <!-- ================= 模块 02｜运动底色与基础体测 ================= -->
+      <!-- ================= 模块 02｜专项负荷与安全排查 ================= -->
       <section class="section-card">
         <div class="section-head">
           <span class="section-num">02</span>
@@ -1063,62 +1124,43 @@
           <span class="section-en" id="secEn02"></span>
         </div>
 
-        <!-- Q5 -->
-        <div class="field-group" id="group-q5">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel05"></span>
-          </div>
-          <div class="chip-wrap" id="sportsChipsContainer"></div>
-          <div class="sport-freq-section" id="sportFreqSection">
-            <div class="sub-label">每周运动频次（选填）</div>
-            <div class="chip-wrap" id="sportFreqContainer"></div>
-          </div>
-          <div style="margin-top: 12px;">
-            <input type="text" id="sportsCustomInput" class="text-input" autocomplete="off" />
-          </div>
-        </div>
-
-        <!-- Q6 -->
-        <div class="field-group" id="group-q6">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel06"></span>
-          </div>
-          <div class="sub-input-stack">
-            <div>
-              <div class="sub-label" style="margin-top: 2px;">1 分钟跳绳参考</div>
-              <input type="text" id="peRopeInput" class="text-input" autocomplete="off" />
-            </div>
-            <div>
-              <div class="sub-label" style="margin-top: 2px;">其他体测或体能参考</div>
-              <input type="text" id="peOtherInput" class="text-input" autocomplete="off" />
-            </div>
-            <div>
-              <div class="sub-label" style="margin-top: 2px;">快捷状态标签（可点击勾选）</div>
-              <div class="chip-wrap" id="peStatusChipsContainer"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Q7 -->
+        <!-- Q7: 在学项目 + 一周球训与比赛负荷 -->
         <div class="field-group" id="group-q7">
           <div class="field-label-row">
             <span class="field-label" id="qLabel07"></span>
           </div>
-          <div class="option-stack" id="bodyObsContainer"></div>
+          <div class="chip-wrap" id="sportsChipsContainer"></div>
+          <div class="sub-label">每周专项训练与比赛排期（用于统筹总负荷、避开大课日）</div>
+          <input type="text" id="weeklyLoadInput" class="text-input" autocomplete="off" />
+          <div class="error-hint" id="err-q7"></div>
         </div>
 
-        <!-- Q8 -->
+        <!-- Q8: 关节伤痛与安全熔断排查 -->
         <div class="field-group" id="group-q8">
           <div class="field-label-row">
             <label class="field-label" for="safetyNote" id="qLabel08"></label>
           </div>
           <div class="chip-wrap" id="safetyChipsContainer" style="margin-bottom: 10px;"></div>
           <input type="text" id="safetyNote" class="text-input" autocomplete="off" />
+          <div class="safety-alert-box" id="safetyWarningBox">
+            <strong>已记录发育期护膝/护踝信号：</strong>猛长期常见骨骼牵拉不适，后续方案将自动降低硬地反复跳跃冲击并优先强化缓冲与柔韧；若按压痛持续超过 1 周，建议同步线下排查骨科或运动医学科。
+          </div>
           <div class="error-hint" id="err-q8"></div>
+        </div>
+
+        <!-- Q9: 日常体态动作观察 + 体测选填 -->
+        <div class="field-group" id="group-q9">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel09"></span>
+            <span class="field-badge" id="bodyObsCounter">已选 0/3</span>
+          </div>
+          <div class="option-stack" id="bodyObsContainer"></div>
+          <div class="sub-label">校内体测或运动表现参考（选填，如 1 分钟跳绳 / 50 米 / 立定跳远）</div>
+          <input type="text" id="peRefInput" class="text-input" autocomplete="off" />
         </div>
       </section>
 
-      <!-- ================= 模块 03｜性格与核心目标 ================= -->
+      <!-- ================= 模块 03｜睡眠与膳食底色（03 养） ================= -->
       <section class="section-card">
         <div class="section-head">
           <span class="section-num">03</span>
@@ -1126,27 +1168,26 @@
           <span class="section-en" id="secEn03"></span>
         </div>
 
-        <!-- Q9 -->
-        <div class="field-group" id="group-q9">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel09"></span>
-            <span class="field-badge" id="traitsCounter">已选 0/3</span>
-          </div>
-          <div class="option-stack" id="traitsContainer"></div>
-        </div>
-
-        <!-- Q10 -->
+        <!-- Q10: 睡眠状态 -->
         <div class="field-group" id="group-q10">
           <div class="field-label-row">
             <span class="field-label" id="qLabel10"></span>
-            <span class="field-badge" id="goalsCounter">已选 0/2</span>
           </div>
-          <div class="option-stack" id="goalsContainer"></div>
+          <div class="option-stack" id="sleepContainer"></div>
           <div class="error-hint" id="err-q10"></div>
+        </div>
+
+        <!-- Q11: 饮食与加餐习惯 -->
+        <div class="field-group" id="group-q11">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel11"></span>
+          </div>
+          <div class="option-stack" id="dietContainer"></div>
+          <div class="error-hint" id="err-q11"></div>
         </div>
       </section>
 
-      <!-- ================= 模块 04｜居家环境与训练安排 ================= -->
+      <!-- ================= 模块 04｜核心目标与居家环境（02 练） ================= -->
       <section class="section-card">
         <div class="section-head">
           <span class="section-num">04</span>
@@ -1154,47 +1195,53 @@
           <span class="section-en" id="secEn04"></span>
         </div>
 
-        <!-- Q11 -->
-        <div class="field-group" id="group-q11">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel11"></span>
-          </div>
-          <div class="option-stack" id="homeSpaceContainer"></div>
-          <div class="error-hint" id="err-q11"></div>
-        </div>
-
-        <!-- Q12 -->
+        <!-- Q12: 核心目标（限选 2 项） -->
         <div class="field-group" id="group-q12">
           <div class="field-label-row">
             <span class="field-label" id="qLabel12"></span>
+            <span class="field-badge" id="goalsCounter">已选 0/2</span>
+          </div>
+          <div class="option-stack" id="goalsContainer"></div>
+          <div class="error-hint" id="err-q12"></div>
+        </div>
+
+        <!-- Q13: 居家空间 -->
+        <div class="field-group" id="group-q13">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel13"></span>
+          </div>
+          <div class="option-stack" id="homeSpaceContainer"></div>
+          <div class="error-hint" id="err-q13"></div>
+        </div>
+
+        <!-- Q14: 现有器材 -->
+        <div class="field-group" id="group-q14">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel14"></span>
           </div>
           <div class="equip-grid" id="equipGridContainer"></div>
           <div style="margin-top: 10px;">
             <input type="text" id="equipOtherInput" class="text-input" autocomplete="off" />
           </div>
-          <div class="error-hint" id="err-q12"></div>
-        </div>
-
-        <!-- Q13 -->
-        <div class="field-group" id="group-q13">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel13"></span>
-          </div>
-          <div class="option-stack" id="weeklyFreqContainer"></div>
-          <div class="error-hint" id="err-q13"></div>
-        </div>
-
-        <!-- Q14 -->
-        <div class="field-group" id="group-q14">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel14"></span>
-          </div>
-          <div class="option-stack" id="sessionDurContainer"></div>
           <div class="error-hint" id="err-q14"></div>
+        </div>
+
+        <!-- Q15: 每周居家频次、时长与时段 -->
+        <div class="field-group" id="group-q15">
+          <div class="field-label-row">
+            <span class="field-label" id="qLabel15"></span>
+          </div>
+          <div class="sub-label" style="margin-top: 2px;">期望每周居家训练频次</div>
+          <div class="chip-wrap" id="homeFreqContainer"></div>
+          <div class="sub-label">每次可接受的居家训练时长</div>
+          <div class="chip-wrap" id="homeDurContainer"></div>
+          <div class="sub-label">偏好的居家训练时段（选填）</div>
+          <input type="text" id="homeTimeInput" class="text-input" autocomplete="off" />
+          <div class="error-hint" id="err-q15"></div>
         </div>
       </section>
 
-      <!-- ================= 模块 05｜陪伴配合与补充 ================= -->
+      <!-- ================= 模块 05｜心智与家庭配合（04 控） ================= -->
       <section class="section-card">
         <div class="section-head">
           <span class="section-num">05</span>
@@ -1202,31 +1249,27 @@
           <span class="section-en" id="secEn05"></span>
         </div>
 
-        <!-- Q15 -->
-        <div class="field-group" id="group-q15">
-          <div class="field-label-row">
-            <span class="field-label" id="qLabel15"></span>
-          </div>
-          <div class="option-stack" id="supervisorContainer"></div>
-          <div class="error-hint" id="err-q15"></div>
-        </div>
-
-        <!-- Q16 -->
+        <!-- Q16: 孩子运动性格底色 -->
         <div class="field-group" id="group-q16">
           <div class="field-label-row">
             <span class="field-label" id="qLabel16"></span>
+            <span class="field-badge" id="traitsCounter">已选 0/3</span>
           </div>
-          <div class="field-subhint" id="qSubhint16"></div>
-          <div class="option-stack" id="videoFeedbackContainer"></div>
-          <div class="error-hint" id="err-q16"></div>
+          <div class="option-stack" id="traitsContainer"></div>
         </div>
 
-        <!-- Q17 -->
+        <!-- Q17: 陪伴家长、视频纠偏配合度与家庭奖励 -->
         <div class="field-group" id="group-q17">
           <div class="field-label-row">
-            <label class="field-label" for="extraNotes" id="qLabel17"></label>
+            <span class="field-label" id="qLabel17"></span>
           </div>
+          <div class="sub-label" style="margin-top: 2px;">主要陪伴与录视频家长</div>
+          <div class="chip-wrap" id="supervisorContainer" style="margin-bottom: 12px;"></div>
+          <div class="sub-label">动作视频回传配合度（视频纠偏是线上确保安全与效果的核心）</div>
+          <div class="option-stack" id="videoFeedbackContainer"></div>
+          <div class="sub-label">孩子喜欢的家庭小奖励 / 其他补充（选填，用于家庭闯关激励）</div>
           <textarea id="extraNotes" class="textarea-input"></textarea>
+          <div class="error-hint" id="err-q17"></div>
         </div>
       </section>
 
@@ -1244,12 +1287,12 @@
     </footer>
   </main>
 
-  <!-- 结果预览弹窗 -->
+  <!-- 结果预览弹窗（三步闭环） -->
   <div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
         <div class="modal-title" id="modalTitle"></div>
-        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="关闭">&times;</button>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="关闭">×</button>
       </div>
 
       <div class="wechat-guide-banner" id="wechatGuideBanner">
@@ -1257,15 +1300,21 @@
         <p class="guide-subline" id="guideSubline"></p>
       </div>
 
-      <div class="result-img-frame">
-        <img id="resultCardImg" alt="Leo 教练 · 线上深度定制体能课前建档卡" />
-      </div>
-
       <div class="modal-actions">
         <button type="button" class="btn-gold" id="copyTextBtn"></button>
         <button type="button" class="btn-secondary" id="secondaryActionBtn"></button>
-        <button type="button" class="btn-tertiary" id="backEditBtn">返回修改信息</button>
       </div>
+
+      <div class="result-img-frame">
+        <img id="resultCardImg" alt="Leo 4D 青少年科学体能体系课前建档卡" />
+      </div>
+
+      <div class="next-step-card">
+        <div class="next-step-title">下一步 · 开启 Leo-YMS 家庭动作筛查</div>
+        <div id="nextStepHint"></div>
+      </div>
+
+      <button type="button" class="btn-tertiary" id="backEditBtn">返回修改信息</button>
     </div>
   </div>
 
@@ -1274,188 +1323,209 @@
 
   <script>
     /* ==========================================================================
-       【教练专属纯中文配置区】—— 仅在源码顶部可见，家长端完全不可见
-       说明：日后如需微调任何文案、增删器材或目标选项，直接在 GitHub 编辑下方
-             引号内的中文并提交，约 1 分钟自动生效，网址与二维码永久不变。
+       【Coach Leo 专属纯中文配置区】—— 日后增改文案直接编辑此处即可
        ========================================================================== */
     const ONLINE_BOOKING_CONFIG = {
-      // 一、品牌抬头与统一页脚（网页底部、900px 长图底部、复制文本底部严格一致）
-      progressBrand: "LEO · 线上深度定制",
-      brandTitle: "Leo 教练 · 线上深度定制体能",
-      brandEn: "ONLINE BESPOKE YOUTH FITNESS",
-      brandSlogan: "因材施炼 · 科学成长",
-      headerIntro: "线上 1v1 深度定制课前建档表 · 约 3 分钟 · 资料严格保密，仅用于专属训练方案制定",
-      submitBtnText: "生成专属线上建档卡",
-      footerLine1: "因材施炼 · 科学成长",
-      footerLine2: "Leo 教练 · 青少年一对一深度定制体能",
+      // 一、品牌抬头与统一页脚
+      progressBrand: "LEO 4D · 课前建档",
+      brandTitle: "Leo 4D 青少年科学体能体系",
+      brandEn: "LEO 4D YOUTH SCIENTIFIC CONDITIONING SYSTEM",
+      brandPill: "【测 · 练 · 养 · 控】1 对 1 深度定制课前建档",
+      headerIntro: "约 3 分钟完成建档 · 资料仅在本地生成、零云端留存 · 用于定位发育阶段与专属方案定制",
+      submitBtnText: "生成专属 4D 课前建档卡",
+      footerLine1: "Coach Leo · 因材施教",
+      footerLine2: "Leo 4D 青少年科学体能体系 · 一对一深度定制",
 
-      // 二、结果弹窗引导文案
-      modalTitle: "专属线上建档卡已生成",
-      guideHeadline: "长按下方图片 ➔ 点击「发送给朋友」直接发给 Leo 教练",
-      guideSubline: "无需先存相册，在微信里长按一步直发最省事",
-      copyBtnText: "一键复制档案文字（发回微信）",
+      // 二、结果弹窗与下一步钩子
+      modalTitle: "专属 4D 建档卡已生成",
+      guideHeadline: "① 点下方按钮复制文字 发给 Leo 教练（最推荐）",
+      guideSubline: "也可长按下方建档卡图片 ➔ 点击「发送给朋友」留存备份",
+      copyBtnText: "① 一键复制建档文字（粘贴发给 Leo 教练）",
+      nextStepText: "发完建档信息后，请按《Leo-YMS 青少年家庭功能性动作筛查指南》拍摄 6 项视频发给 Leo 教练，24 小时内为您出具专属《一页式青少年体能诊断蓝图》。",
 
       // 三、五大模块标题
       sections: {
-        s1: { title: "基础档案", en: "BASIC PROFILE" },
-        s2: { title: "运动底色与基础体测", en: "BASELINE & PE TEST" },
-        s3: { title: "性格与核心目标", en: "MINDSET & GOALS" },
-        s4: { title: "居家环境与训练安排", en: "HOME SETUP & SCHEDULE" },
-        s5: { title: "陪伴配合与补充", en: "COOPERATION & NOTES" }
+        s1: { title: "基础与 PHV 发育档案", en: "BASIC & PHV" },
+        s2: { title: "专项负荷与安全排查", en: "LOAD & SAFETY" },
+        s3: { title: "睡眠与膳食底色", en: "03 NOURISH" },
+        s4: { title: "核心目标与居家环境", en: "02 TRAIN" },
+        s5: { title: "心智与家庭配合", en: "04 CONTROL" }
       },
 
-      // 四、17 道题目配置（含短名称与红字提示语）
+      // 四、17 道题目配置
       questions: {
         q1: { title: "1. 孩子姓名或小名", shortName: "孩子姓名或小名", required: true, errMsg: "请填写孩子姓名或小名" },
         q2: { title: "2. 出生年月日", shortName: "出生年月日", required: true, errMsg: "请选择孩子出生年月日" },
         q3: { title: "3. 性别", shortName: "性别", required: true, errMsg: "请选择孩子性别" },
-        q4: { title: "4. 近期身高与体重", shortName: "近期身高与体重", required: true, errMsg: "请完整填写孩子近期的身高（cm）与体重（kg）" },
-        q5: { title: "5. 目前在学的运动项目及频次（选填）", shortName: "目前在学的运动项目及频次", required: false },
-        q6: { title: "6. 基础体测摸底（选填，了解大概水平即可）", shortName: "基础体测摸底", required: false },
-        q7: { title: "7. 日常体能与动作观察（选填，可多选）", shortName: "日常体能与动作观察", required: false },
-        q8: { title: "8. 安全确认：骨折 / 扭伤 / 哮喘 / 过敏等特殊情况", shortName: "安全确认", required: true, errMsg: "请确认孩子身体安全情况（无特殊情况可点上方快捷标签）" },
-        q9: { title: "9. 孩子的性格与训练习惯（选填，限选 3 项）", shortName: "孩子的性格与训练习惯", required: false },
-        q10: { title: "10. 现阶段最希望通过线上 1v1 深度定制实现的 1–2 个目标（限选 2 项）", shortName: "现阶段核心目标", required: true, errMsg: "请至少选择 1 项现阶段核心目标（最多 2 项）" },
-        q11: { title: "11. 居家可用训练空间", shortName: "居家可用训练空间", required: true, errMsg: "请选择居家可用训练空间" },
-        q12: { title: "12. 家中现有训练器材（可多选）", shortName: "家中现有训练器材", required: true, errMsg: "请至少勾选 1 项家中现有器材（无器材请选第一项）" },
-        q13: { title: "13. 期望每周训练频次", shortName: "期望每周训练频次", required: true, errMsg: "请选择期望每周训练频次" },
-        q14: { title: "14. 每次可接受的居家训练时长", shortName: "每次可接受的居家训练时长", required: true, errMsg: "请选择每次可接受的居家训练时长" },
-        q15: { title: "15. 训练时主要由哪位家长陪伴监督？", shortName: "主要陪伴监督家长", required: true, errMsg: "请选择训练时的主要陪伴监督家长" },
-        q16: {
-          title: "16. 动作视频回传配合度",
-          shortName: "动作视频回传配合度",
-          subhint: "视频纠偏是线上确保安全与效果的核心",
+        q4: {
+          title: "4. 近期晨起裸脚身高与体重",
+          shortName: "孩子身高与体重",
+          subhint: "请填写近 1 个月内测量数据，单位为厘米（cm）与公斤（kg）",
           required: true,
-          errMsg: "请选择动作视频回传配合度"
+          errMsg: "请准确填写孩子的身高（cm）与体重（kg）"
         },
-        q17: { title: "17. 其他想提前告诉 Leo 教练的细节（选填）", shortName: "其他补充细节", required: false }
+        q5: {
+          title: "5. 父母身高（PHV 发育节点测算）",
+          shortName: "父母身高",
+          subhint: "仅用于国际发育公式估算孩子是否处于猛长期，严格保密",
+          required: true,
+          errMsg: "请准确填写父母身高（单位 cm，如 176 / 162）"
+        },
+        q6: { title: "6. 孩子近半年长高幅度", shortName: "近半年长高幅度", required: true, errMsg: "请选择孩子近半年大概的长高幅度" },
+        q7: { title: "7. 目前在学 / 常玩运动及每周排期", shortName: "在学运动项目", required: true, errMsg: "请至少勾选 1 项运动情况（无专项请点第一项）" },
+        q8: { title: "8. 近期关节与伤痛安全排查", shortName: "安全与伤痛排查", required: true, errMsg: "请确认孩子关节与安全情况（无情况请点第一项）" },
+        q9: { title: "9. 日常体态与动作观察（选填，限选 3 项）", shortName: "日常体态与动作观察", required: false },
+        q10: { title: "10. 平时入睡时间与晨起精神状态", shortName: "平时睡眠状态", required: true, errMsg: "请选择孩子平时的睡眠状态" },
+        q11: { title: "11. 日常饮食与加餐习惯（可多选）", shortName: "日常饮食习惯", required: true, errMsg: "请至少勾选 1 项日常饮食情况" },
+        q12: { title: "12. 本次最希望解决的核心目标（限选 2 项）", shortName: "现阶段核心目标", required: true, errMsg: "请至少选择 1 项核心目标（最多 2 项）" },
+        q13: { title: "13. 居家可用训练空间", shortName: "居家可用训练空间", required: true, errMsg: "请选择居家可用训练空间" },
+        q14: { title: "14. 家中现有训练器材（可多选）", shortName: "家中现有训练器材", required: true, errMsg: "请至少勾选 1 项现有器材（无器材请选第一项）" },
+        q15: { title: "15. 期望每周居家训练节奏", shortName: "每周居家频次与时长", required: true, errMsg: "请同时选择每周居家频次与单次时长" },
+        q16: { title: "16. 孩子的运动性格底色（选填，限选 3 项）", shortName: "孩子性格底色", required: false },
+        q17: { title: "17. 家庭陪伴与视频纠偏配合度", shortName: "陪伴家长与视频配合度", required: true, errMsg: "请选择主要陪伴家长与视频回传配合度" }
       },
 
-      // 五、输入框占位文案
+      // 五、占位文案
       placeholders: {
-        childName: "如：小宇 / 乐乐",
-        sportsCustom: "自由补充其他项目或具体情况（选填）",
-        peRope: "如：约 80 个 / 暂不会连续跳",
-        peOther: "如：50米、立定跳远、俯卧撑/仰卧起坐等",
-        safetyNote: "如有既往伤病、哮喘或过敏史请简述；无请点上方“无特殊情况”",
+        childName: "如：小宇 / K同学",
+        weeklyLoad: "例：周三/周六足球俱乐部各 1.5h，周末偶尔比赛；无专项可不填",
+        safetyNote: "如有其他既往外伤、哮喘或过敏请简述；无情况点上方“以上均无”即可",
+        peRef: "如：1 分钟跳绳约 120 个 / 50 米 9.5 秒（不记得可不填）",
         equipOther: "其他现有器材补充（选填）",
-        extraNotes: "例如孩子的作息/饮食习惯、平时最空闲的居家训练时段、偏好的鼓励方式等"
+        homeTime: "例：周二、周四晚 19:30 左右",
+        extraNotes: "例如：孩子最想要的家庭小奖励（如周末多打球、看电影），或其他想提前告诉 Leo 教练的细节"
       },
 
-      // 六、各题选项数组
+      // 六、各题选项配置
       options: {
         gender: ["男孩", "女孩"],
 
-        sportsNoneLabel: "暂无规律运动",
+        growthRates: [
+          "约 1–2 cm",
+          "约 2–3 cm",
+          "约 4 cm 及以上（猛长）",
+          "近期未测量"
+        ],
+
+        sportsNoneLabel: "暂无专项，提升基础体能",
         sportsTags: [
-          "暂无规律运动",
-          "跳绳",
-          "跑步",
-          "篮球",
+          "暂无专项，提升基础体能",
           "足球",
+          "篮球",
+          "网球",
+          "羽毛球",
           "游泳",
-          "羽毛球/网球",
-          "武术/跆拳道"
-        ],
-        sportsFreqTags: [
-          "每周1次",
-          "每周2次",
-          "每周3次及以上"
+          "田径 / 跳绳",
+          "高尔夫 / 其他球类"
         ],
 
-        peStatusChips: [
-          "跳绳较吃力",
-          "耐力一般",
-          "速度爆发偏弱",
-          "基础较好"
+        safetyNoneLabel: "以上均无（安全绿灯）",
+        safetyAlertLabels: [
+          "膝盖下方骨头按压/跑跳痛",
+          "脚后跟痛"
         ],
-
-        bodyObs: [
-          { label: "跑跳协调性偏弱、容易绊倒或跳绳吃力", exclusive: false },
-          { label: "体力与耐力较弱、稍微运动就喊累或排斥流汗", exclusive: false },
-          { label: "核心力量偏弱、发力松散或动作控制不够稳", exclusive: false },
-          { label: "体重偏轻或偏重，希望更精瘦结实", exclusive: false },
-          { label: "暂无明显问题，希望打好全面体能底子", exclusive: true }
-        ],
-
-        safetyNoneLabel: "无特殊情况",
         safetyChips: [
-          "无特殊情况",
-          "轻微过敏体质",
-          "曾有轻微扭伤/骨折史"
+          "以上均无（安全绿灯）",
+          "膝盖下方骨头按压/跑跳痛",
+          "脚后跟痛",
+          "反复崴脚",
+          "腰背酸痛",
+          "既往扭伤/骨折/哮喘/过敏史"
         ],
 
-        traitsMax: 3,
-        traits: [
-          "自律性不错，家长提醒就能配合完成",
-          "慢热谨慎，需要温柔鼓励建立信心",
-          "精力旺盛爱玩，需要趣味任务保持专注",
-          "好胜心强，遇到难点容易急躁或掉眼泪",
-          "容易分心拖延，需要明确短时目标引导",
-          "开朗大方，愿意尝试新鲜挑战"
+        bodyObsMax: 3,
+        bodyObs: [
+          { label: "含胸驼背 / 探颈 / 高低肩", exclusive: false },
+          { label: "跑跳习惯性内八 / 外八 / 易绊倒", exclusive: false },
+          { label: "落地沉重硬砸 / 膝盖内扣", exclusive: false },
+          { label: "扁平足 / 单腿站立易晃动", exclusive: false },
+          { label: "第一步启动慢 / 耐力偏弱 / 核心松散", exclusive: false },
+          { label: "暂未发现明显问题，打好全面体能底子", exclusive: true }
+        ],
+
+        sleepStatus: [
+          "21:30 前入睡，早起精神好",
+          "21:30–22:30 入睡，白天状态一般",
+          "22:30 后晚睡，常喊累或赖床"
+        ],
+
+        dietStatus: [
+          { label: "三餐较均衡，蛋奶蔬果充足", exclusive: true },
+          { label: "偏挑食，肉蛋奶摄入偏少", exclusive: false },
+          { label: "偏爱甜食、奶茶或油炸膨化零食", exclusive: false },
+          { label: "经常空腹训练或睡前吃夜宵", exclusive: false }
         ],
 
         goalsMax: 2,
         goals: [
-          "科学增高与基础体能提升",
-          "学校体测提分与体育达标（如跳绳、50米、立定跳远、中考体育等）",
-          "改善偏瘦/偏重体型，练出精瘦结实底子",
-          "培养规律运动习惯、专注力与抗挫自信",
-          "专项运动（足球/篮球/网球等）居家体能强化与防伤"
+          "提升球类专项表现（速度、敏捷变向、对抗与爆发）",
+          "改善体态与下肢发力力线（防膝内扣、轻落地缓冲）",
+          "猛长期护膝防伤与多场景总负荷统筹",
+          "提升基础体质与校内体测达标（跳绳、50米、跳远等）",
+          "养成规律自主运动习惯、专注力与赛场自信"
         ],
 
         homeSpace: [
-          "客厅/房间约 2×2 米空地（适合原地跑跳与核心训练）",
-          "较宽敞空地（3 米以上，可小范围折返与横向移动）",
-          "小区楼下空地/操场也可配合使用"
+          "客厅 / 房间约 2×2 米空地（适合原地跑跳与核心训练）",
+          "较宽敞空地（3 米以上，可小范围折返与横向急停）",
+          "小区楼下空地 / 户外公园也可配合使用"
         ],
 
         equipment: [
           { label: "暂无器材（纯徒手即可开始）", exclusive: true, fullRow: true },
           { label: "瑜伽垫 / 运动地垫", exclusive: false },
           { label: "跳绳", exclusive: false },
-          { label: "弹力带 / 阻力带", exclusive: false },
+          { label: "弹力带 / 迷你圈", exclusive: false },
+          { label: "敏捷梯 / 标志桶", exclusive: false },
           { label: "小哑铃 / 软壶铃", exclusive: false },
-          { label: "门上单杠 / 摸高器", exclusive: false },
-          { label: "敏捷梯 / 标志桶", exclusive: false }
+          { label: "门上单杠 / 摸高器", exclusive: false }
         ],
 
-        weeklyFreq: [
-          "每周 2 次（轻松起步、养成习惯）",
-          "每周 3 次（稳步提升、黄金推荐）",
-          "每周 4 次及以上（体测冲刺 / 进阶强化）"
+        homeFreqTags: [
+          "每周 2 次（推荐衔接球训）",
+          "每周 3 次（稳步进阶）",
+          "每周 4 次及以上"
         ],
 
-        sessionDur: [
-          "20–30 分钟（轻量高效，适合低龄或学业忙）",
-          "30–45 分钟（黄金标准时长，推荐）",
-          "45–60 分钟（系统全面强化）"
+        homeDurTags: [
+          "20–30 分钟（轻量高效）",
+          "30–40 分钟（标准推荐）",
+          "45 分钟左右"
         ],
 
-        supervisor: [
-          "妈妈主要陪伴监督",
-          "爸爸主要陪伴监督",
-          "父母轮流陪伴监督",
-          "长辈陪同或孩子较高年级自主跟练"
+        traitsMax: 3,
+        traits: [
+          "好胜心强爱闯关，但遇难点容易急躁",
+          "慢热谨慎，需要温柔鼓励建立信心",
+          "精力旺盛爱玩，适合游戏化趣味引导",
+          "容易分心拖延，需要短时目标拆解",
+          "自律性不错，家长提醒就能配合完成",
+          "开朗大方，愿意尝试新鲜挑战"
+        ],
+
+        supervisorTags: [
+          "妈妈主要陪伴",
+          "爸爸主要陪伴",
+          "父母轮流陪伴",
+          "高年级自主跟练"
         ],
 
         videoFeedback: [
-          "完全配合：每次训练后可拍摄 15–30 秒关键动作视频回传纠偏",
-          "尽量配合：每周固定整理 1–2 次核心动作视频反馈",
-          "暂不方便拍视频，希望以文字和打卡反馈为主"
+          "完全配合：每周可回传 2 段核心动作视频（15–30秒）用于 1 对 1 纠偏",
+          "尽量配合：每周固定整理 1 次关键动作视频发教练把关",
+          "暂不方便拍视频，以文字打卡与状态灯反馈为主"
         ]
       }
     };
 
     /* ==========================================================================
-       以下为交互控制与 900px 高清档案卡渲染引擎（无需手动修改）
+       以下为交互控制、PHV 预计算与 900px 高清档案卡渲染引擎
        ========================================================================== */
     (function () {
       'use strict';
 
       const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
 
-      // 核心 DOM 引用
       const form = document.getElementById('onlineBookingForm');
       const progressFill = document.getElementById('progressFill');
       const progressPct = document.getElementById('progressPct');
@@ -1466,22 +1536,29 @@
       const ageBadge = document.getElementById('ageBadge');
       const childHeightInput = document.getElementById('childHeight');
       const childWeightInput = document.getElementById('childWeight');
+      const fatherHeightInput = document.getElementById('fatherHeight');
+      const motherHeightInput = document.getElementById('motherHeight');
 
+      const growthRateContainer = document.getElementById('growthRateContainer');
       const sportsChipsContainer = document.getElementById('sportsChipsContainer');
-      const sportFreqSection = document.getElementById('sportFreqSection');
-      const sportFreqContainer = document.getElementById('sportFreqContainer');
-      const sportsCustomInput = document.getElementById('sportsCustomInput');
-
-      const peRopeInput = document.getElementById('peRopeInput');
-      const peOtherInput = document.getElementById('peOtherInput');
-      const peStatusChipsContainer = document.getElementById('peStatusChipsContainer');
+      const weeklyLoadInput = document.getElementById('weeklyLoadInput');
 
       const safetyChipsContainer = document.getElementById('safetyChipsContainer');
       const safetyNoteInput = document.getElementById('safetyNote');
+      const safetyWarningBox = document.getElementById('safetyWarningBox');
 
-      const traitsCounter = document.getElementById('traitsCounter');
+      const bodyObsCounter = document.getElementById('bodyObsCounter');
+      const peRefInput = document.getElementById('peRefInput');
+
       const goalsCounter = document.getElementById('goalsCounter');
       const equipOtherInput = document.getElementById('equipOtherInput');
+
+      const homeFreqContainer = document.getElementById('homeFreqContainer');
+      const homeDurContainer = document.getElementById('homeDurContainer');
+      const homeTimeInput = document.getElementById('homeTimeInput');
+
+      const traitsCounter = document.getElementById('traitsCounter');
+      const supervisorContainer = document.getElementById('supervisorContainer');
       const extraNotesInput = document.getElementById('extraNotes');
 
       const resultModal = document.getElementById('resultModal');
@@ -1493,19 +1570,19 @@
       const resultCardImg = document.getElementById('resultCardImg');
       const cardCanvas = document.getElementById('cardCanvas');
 
-      // 快捷芯片状态
+      // 芯片状态
+      let selectedGrowthRate = '';
       const selectedSports = new Set();
-      let selectedSportFreq = '';
-      const selectedPeStatus = new Set();
+      const selectedSafetyChips = new Set();
+      let selectedHomeFreq = '';
+      let selectedHomeDur = '';
+      let selectedSupervisor = '';
 
       let toastTimer = null;
       let copyResetTimer = null;
       let latestSummaryText = '';
       let latestChildName = '';
 
-      // ------------------------------------------------------------------------
-      // 1. 辅助函数：题干标签与提示条
-      // ------------------------------------------------------------------------
       function setQuestionLabel(elId, qObj) {
         const el = document.getElementById(elId);
         if (!el || !qObj) return;
@@ -1562,34 +1639,31 @@
       }
 
       // ------------------------------------------------------------------------
-      // 2. 初始化界面（完全由 ONLINE_BOOKING_CONFIG 驱动，保证始终空白）
+      // 1. 初始化界面
       // ------------------------------------------------------------------------
       function initUI() {
         const cfg = ONLINE_BOOKING_CONFIG;
 
-        // 抬头与页脚
         document.getElementById('progressBrand').textContent = cfg.progressBrand;
         document.getElementById('brandTitle').textContent = cfg.brandTitle;
         document.getElementById('brandEn').textContent = cfg.brandEn;
-        document.getElementById('brandSlogan').textContent = cfg.brandSlogan;
+        document.getElementById('brandPill').textContent = cfg.brandPill;
         document.getElementById('headerIntro').textContent = cfg.headerIntro;
         document.getElementById('submitBtn').textContent = cfg.submitBtnText;
         document.getElementById('footerLine1').textContent = cfg.footerLine1;
         document.getElementById('footerLine2').textContent = cfg.footerLine2;
 
-        // 弹窗引导
         document.getElementById('modalTitle').textContent = cfg.modalTitle;
         document.getElementById('guideHeadline').textContent = cfg.guideHeadline;
         document.getElementById('guideSubline').textContent = cfg.guideSubline;
+        document.getElementById('nextStepHint').textContent = cfg.nextStepText;
         copyTextBtn.textContent = cfg.copyBtnText;
 
-        // 分区标题
         for (let i = 1; i <= 5; i++) {
           document.getElementById(`secTitle0${i}`).textContent = cfg.sections[`s${i}`].title;
           document.getElementById(`secEn0${i}`).textContent = cfg.sections[`s${i}`].en;
         }
 
-        // 17 道题干与行内错误提示语
         for (let i = 1; i <= 17; i++) {
           const pad = i < 10 ? `0${i}` : `${i}`;
           const qObj = cfg.questions[`q${i}`];
@@ -1599,18 +1673,18 @@
             errEl.textContent = qObj.errMsg;
           }
         }
-        document.getElementById('qSubhint16').textContent = cfg.questions.q16.subhint;
+        document.getElementById('qSubhint04').textContent = cfg.questions.q4.subhint;
+        document.getElementById('qSubhint05').textContent = cfg.questions.q5.subhint;
 
-        // 占位文案
         childNameInput.placeholder = cfg.placeholders.childName;
-        sportsCustomInput.placeholder = cfg.placeholders.sportsCustom;
-        peRopeInput.placeholder = cfg.placeholders.peRope;
-        peOtherInput.placeholder = cfg.placeholders.peOther;
+        weeklyLoadInput.placeholder = cfg.placeholders.weeklyLoad;
         safetyNoteInput.placeholder = cfg.placeholders.safetyNote;
+        peRefInput.placeholder = cfg.placeholders.peRef;
         equipOtherInput.placeholder = cfg.placeholders.equipOther;
+        homeTimeInput.placeholder = cfg.placeholders.homeTime;
         extraNotesInput.placeholder = cfg.placeholders.extraNotes;
 
-        // Q3: 性别 2 列单选卡片
+        // Q3: 性别
         const genderContainer = document.getElementById('genderContainer');
         cfg.options.gender.forEach((val) => {
           const label = document.createElement('label');
@@ -1626,7 +1700,18 @@
           genderContainer.appendChild(label);
         });
 
-        // Q5: 运动项目标签 + 频次标签
+        // Q6: 近半年长高幅度
+        cfg.options.growthRates.forEach((rate) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          if (rate.indexOf('猛长') !== -1) btn.classList.add('is-alert');
+          btn.textContent = rate;
+          btn.dataset.growthRate = rate;
+          growthRateContainer.appendChild(btn);
+        });
+
+        // Q7: 运动项目
         cfg.options.sportsTags.forEach((tag) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -1637,45 +1722,26 @@
           sportsChipsContainer.appendChild(btn);
         });
 
-        cfg.options.sportsFreqTags.forEach((freq) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'chip-btn';
-          btn.textContent = freq;
-          btn.dataset.sportFreq = freq;
-          sportFreqContainer.appendChild(btn);
-        });
-
-        // Q6: 基础体测快捷状态标签
-        cfg.options.peStatusChips.forEach((status) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'chip-btn';
-          btn.textContent = status;
-          btn.dataset.peStatus = status;
-          peStatusChipsContainer.appendChild(btn);
-        });
-
-        // Q7: 日常体能与动作观察
-        renderCardList('bodyObsContainer', 'checkbox', 'bodyObs', cfg.options.bodyObs);
-
-        // Q8: 安全确认快捷芯片
+        // Q8: 安全排查芯片
         cfg.options.safetyChips.forEach((chip) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'chip-btn';
           if (chip === cfg.options.safetyNoneLabel) btn.classList.add('is-exclusive');
+          if (cfg.options.safetyAlertLabels.indexOf(chip) !== -1) btn.classList.add('is-alert');
           btn.textContent = chip;
           btn.dataset.safetyChip = chip;
           safetyChipsContainer.appendChild(btn);
         });
 
-        // Q9, Q10, Q11
-        renderCardList('traitsContainer', 'checkbox', 'traits', cfg.options.traits);
+        // Q9, Q10, Q11, Q12, Q13
+        renderCardList('bodyObsContainer', 'checkbox', 'bodyObs', cfg.options.bodyObs);
+        renderCardList('sleepContainer', 'radio', 'sleepStatus', cfg.options.sleepStatus);
+        renderCardList('dietContainer', 'checkbox', 'dietStatus', cfg.options.dietStatus);
         renderCardList('goalsContainer', 'checkbox', 'goals', cfg.options.goals);
         renderCardList('homeSpaceContainer', 'radio', 'homeSpace', cfg.options.homeSpace);
 
-        // Q12: 2 列器材多选网格
+        // Q14: 器材网格
         const equipContainer = document.getElementById('equipGridContainer');
         cfg.options.equipment.forEach((item) => {
           const label = document.createElement('label');
@@ -1705,138 +1771,187 @@
           equipContainer.appendChild(label);
         });
 
-        // Q13, Q14, Q15, Q16
-        renderCardList('weeklyFreqContainer', 'radio', 'weeklyFreq', cfg.options.weeklyFreq);
-        renderCardList('sessionDurContainer', 'radio', 'sessionDur', cfg.options.sessionDur);
-        renderCardList('supervisorContainer', 'radio', 'supervisor', cfg.options.supervisor);
+        // Q15: 居家频次 + 时长
+        cfg.options.homeFreqTags.forEach((f) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          btn.textContent = f;
+          btn.dataset.homeFreq = f;
+          homeFreqContainer.appendChild(btn);
+        });
+
+        cfg.options.homeDurTags.forEach((d) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          btn.textContent = d;
+          btn.dataset.homeDur = d;
+          homeDurContainer.appendChild(btn);
+        });
+
+        // Q16 & Q17
+        renderCardList('traitsContainer', 'checkbox', 'traits', cfg.options.traits);
+        cfg.options.supervisorTags.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          btn.textContent = s;
+          btn.dataset.supervisor = s;
+          supervisorContainer.appendChild(btn);
+        });
         renderCardList('videoFeedbackContainer', 'radio', 'videoFeedback', cfg.options.videoFeedback);
 
-        // 次级按钮按环境自适应
         secondaryActionBtn.textContent = isWeChat
-          ? '长按上方图片保存 / 转发'
-          : '保存专属线上建档卡（PNG）';
+          ? '② 长按下方图片直接转发 / 存相册'
+          : '② 保存高清建档长图（PNG）';
 
         // 强制保证每次打开为空白表
         form.reset();
+        selectedGrowthRate = '';
         selectedSports.clear();
-        selectedSportFreq = '';
-        selectedPeStatus.clear();
-        syncSportsUI();
-        syncPeStatusUI();
-        syncSafetyUI();
+        selectedSafetyChips.clear();
+        selectedHomeFreq = '';
+        selectedHomeDur = '';
+        selectedSupervisor = '';
+        syncAllChipsUI();
         updateCounters();
         updateProgress();
       }
 
       // ------------------------------------------------------------------------
-      // 3. 快捷芯片联动逻辑（Q5 / Q6 / Q8）
+      // 2. 芯片交互与互斥逻辑
       // ------------------------------------------------------------------------
-      function syncSportsUI() {
-        const noneLabel = ONLINE_BOOKING_CONFIG.options.sportsNoneLabel;
-        const isNone = selectedSports.has(noneLabel);
+      function syncAllChipsUI() {
+        growthRateContainer.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', selectedGrowthRate === btn.dataset.growthRate);
+        });
         sportsChipsContainer.querySelectorAll('.chip-btn').forEach((btn) => {
           btn.classList.toggle('active', selectedSports.has(btn.dataset.sport));
         });
-        sportFreqSection.classList.toggle('is-disabled', isNone);
-        sportFreqContainer.querySelectorAll('.chip-btn').forEach((btn) => {
-          btn.classList.toggle('active', !isNone && selectedSportFreq === btn.dataset.sportFreq);
+        safetyChipsContainer.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', selectedSafetyChips.has(btn.dataset.safetyChip));
         });
+        homeFreqContainer.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', selectedHomeFreq === btn.dataset.homeFreq);
+        });
+        homeDurContainer.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', selectedHomeDur === btn.dataset.homeDur);
+        });
+        supervisorContainer.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', selectedSupervisor === btn.dataset.supervisor);
+        });
+        updateSafetyWarningBox();
       }
+
+      function updateSafetyWarningBox() {
+        const alertLabels = ONLINE_BOOKING_CONFIG.options.safetyAlertLabels;
+        const note = safetyNoteInput.value.trim();
+        const hasChipAlert = alertLabels.some((lbl) => selectedSafetyChips.has(lbl));
+        const hasTextAlert = /膝|脚跟|脚后跟|骨骺|生长痛/.test(note);
+        safetyWarningBox.classList.toggle('visible', hasChipAlert || hasTextAlert);
+      }
+
+      growthRateContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        const val = btn.dataset.growthRate;
+        selectedGrowthRate = selectedGrowthRate === val ? '' : val;
+        syncAllChipsUI();
+        clearFieldError(growthRateContainer);
+        updateProgress();
+      });
 
       sportsChipsContainer.addEventListener('click', function (e) {
         const btn = e.target.closest('.chip-btn');
         if (!btn) return;
         const tag = btn.dataset.sport;
         const noneLabel = ONLINE_BOOKING_CONFIG.options.sportsNoneLabel;
-
         if (tag === noneLabel) {
-          if (selectedSports.has(noneLabel)) {
-            selectedSports.delete(noneLabel);
-          } else {
+          if (selectedSports.has(noneLabel)) selectedSports.delete(noneLabel);
+          else {
             selectedSports.clear();
             selectedSports.add(noneLabel);
-            selectedSportFreq = '';
           }
         } else {
           selectedSports.delete(noneLabel);
           if (selectedSports.has(tag)) selectedSports.delete(tag);
           else selectedSports.add(tag);
         }
-        syncSportsUI();
+        syncAllChipsUI();
+        clearFieldError(sportsChipsContainer);
+        updateProgress();
       });
-
-      sportFreqContainer.addEventListener('click', function (e) {
-        const btn = e.target.closest('.chip-btn');
-        if (!btn) return;
-        if (selectedSports.has(ONLINE_BOOKING_CONFIG.options.sportsNoneLabel)) return;
-        const freq = btn.dataset.sportFreq;
-        selectedSportFreq = selectedSportFreq === freq ? '' : freq;
-        syncSportsUI();
-      });
-
-      function syncPeStatusUI() {
-        peStatusChipsContainer.querySelectorAll('.chip-btn').forEach((btn) => {
-          btn.classList.toggle('active', selectedPeStatus.has(btn.dataset.peStatus));
-        });
-      }
-
-      peStatusChipsContainer.addEventListener('click', function (e) {
-        const btn = e.target.closest('.chip-btn');
-        if (!btn) return;
-        const st = btn.dataset.peStatus;
-        if (selectedPeStatus.has(st)) selectedPeStatus.delete(st);
-        else selectedPeStatus.add(st);
-        syncPeStatusUI();
-      });
-
-      function syncSafetyUI() {
-        const val = safetyNoteInput.value.trim();
-        const noneLabel = ONLINE_BOOKING_CONFIG.options.safetyNoneLabel;
-        safetyChipsContainer.querySelectorAll('.chip-btn').forEach((btn) => {
-          const text = btn.dataset.safetyChip;
-          if (text === noneLabel) {
-            btn.classList.toggle('active', val === noneLabel);
-          } else {
-            btn.classList.toggle('active', val.indexOf(text) !== -1);
-          }
-        });
-      }
 
       safetyChipsContainer.addEventListener('click', function (e) {
         const btn = e.target.closest('.chip-btn');
         if (!btn) return;
         const chip = btn.dataset.safetyChip;
         const noneLabel = ONLINE_BOOKING_CONFIG.options.safetyNoneLabel;
-        const cur = safetyNoteInput.value.trim();
-
         if (chip === noneLabel) {
-          safetyNoteInput.value = cur === noneLabel ? '' : noneLabel;
+          if (selectedSafetyChips.has(noneLabel)) selectedSafetyChips.delete(noneLabel);
+          else {
+            selectedSafetyChips.clear();
+            selectedSafetyChips.add(noneLabel);
+            safetyNoteInput.value = '';
+          }
         } else {
-          let parts = cur && cur !== noneLabel
-            ? cur.split(/[、,，;；]+/).map((s) => s.trim()).filter(Boolean)
-            : [];
-          const idx = parts.indexOf(chip);
-          if (idx !== -1) parts.splice(idx, 1);
-          else parts.push(chip);
-          safetyNoteInput.value = parts.join('、');
+          selectedSafetyChips.delete(noneLabel);
+          if (selectedSafetyChips.has(chip)) selectedSafetyChips.delete(chip);
+          else selectedSafetyChips.add(chip);
         }
-        syncSafetyUI();
-        clearFieldError(safetyNoteInput);
+        syncAllChipsUI();
+        clearFieldError(safetyChipsContainer);
         updateProgress();
       });
 
-      safetyNoteInput.addEventListener('input', syncSafetyUI);
+      safetyNoteInput.addEventListener('input', function () {
+        const noneLabel = ONLINE_BOOKING_CONFIG.options.safetyNoneLabel;
+        if (this.value.trim()) {
+          selectedSafetyChips.delete(noneLabel);
+        }
+        syncAllChipsUI();
+        clearFieldError(this);
+        updateProgress();
+      });
+
+      homeFreqContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        selectedHomeFreq = selectedHomeFreq === btn.dataset.homeFreq ? '' : btn.dataset.homeFreq;
+        syncAllChipsUI();
+        clearFieldError(homeFreqContainer);
+        updateProgress();
+      });
+
+      homeDurContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        selectedHomeDur = selectedHomeDur === btn.dataset.homeDur ? '' : btn.dataset.homeDur;
+        syncAllChipsUI();
+        clearFieldError(homeDurContainer);
+        updateProgress();
+      });
+
+      supervisorContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        selectedSupervisor = selectedSupervisor === btn.dataset.supervisor ? '' : btn.dataset.supervisor;
+        syncAllChipsUI();
+        clearFieldError(supervisorContainer);
+        updateProgress();
+      });
 
       // ------------------------------------------------------------------------
-      // 4. 取值辅助、年龄计算与吸顶进度条更新
+      // 3. 精确周岁计算、数值校验与进度条
       // ------------------------------------------------------------------------
-      function calculateAgeText(dobStr) {
-        if (!dobStr) return '';
+      function calculateAgeInfo(dobStr) {
+        if (!dobStr) return null;
         const parts = dobStr.split('-');
-        if (parts.length !== 3) return '';
+        if (parts.length !== 3) return null;
         const birth = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         const today = new Date();
-        if (isNaN(birth.getTime()) || birth > today) return '';
+        if (isNaN(birth.getTime()) || birth > today) return null;
 
         let years = today.getFullYear() - birth.getFullYear();
         let months = today.getMonth() - birth.getMonth();
@@ -1845,8 +1960,10 @@
           years -= 1;
           months += 12;
         }
-        if (years < 0) return '';
-        return months === 0 ? `${years}岁整` : `${years}岁${months}个月`;
+        if (years < 0) return null;
+        const decimalYears = ((today - birth) / (1000 * 60 * 60 * 24 * 365.25)).toFixed(1);
+        const text = months === 0 ? `${years}岁整` : `${years}岁${months}个月`;
+        return { text, decimalYears };
       }
 
       function getCheckedValues(name) {
@@ -1866,8 +1983,21 @@
       }
 
       function updateCounters() {
-        traitsCounter.textContent = `已选 ${getCheckedValues('traits').length}/${ONLINE_BOOKING_CONFIG.options.traitsMax}`;
+        bodyObsCounter.textContent = `已选 ${getCheckedValues('bodyObs').length}/${ONLINE_BOOKING_CONFIG.options.bodyObsMax}`;
         goalsCounter.textContent = `已选 ${getCheckedValues('goals').length}/${ONLINE_BOOKING_CONFIG.options.goalsMax}`;
+        traitsCounter.textContent = `已选 ${getCheckedValues('traits').length}/${ONLINE_BOOKING_CONFIG.options.traitsMax}`;
+      }
+
+      function isChildHwValid() {
+        const h = parseFloat(childHeightInput.value);
+        const w = parseFloat(childWeightInput.value);
+        return !isNaN(h) && h >= 70 && h <= 220 && !isNaN(w) && w >= 10 && w <= 150;
+      }
+
+      function isParentHeightValid() {
+        const fh = parseFloat(fatherHeightInput.value);
+        const mh = parseFloat(motherHeightInput.value);
+        return !isNaN(fh) && fh >= 130 && fh <= 230 && !isNaN(mh) && mh >= 130 && mh <= 230;
       }
 
       function updateProgress() {
@@ -1875,15 +2005,18 @@
           !!childNameInput.value.trim(),
           !!childDobInput.value,
           !!getRadioValue('gender'),
-          !!(childHeightInput.value.trim() && childWeightInput.value.trim()),
-          !!safetyNoteInput.value.trim(),
+          isChildHwValid(),
+          isParentHeightValid(),
+          !!selectedGrowthRate,
+          selectedSports.size > 0,
+          selectedSafetyChips.size > 0 || !!safetyNoteInput.value.trim(),
+          !!getRadioValue('sleepStatus'),
+          getCheckedValues('dietStatus').length > 0,
           getCheckedValues('goals').length > 0,
           !!getRadioValue('homeSpace'),
           getCheckedValues('equipment').length > 0,
-          !!getRadioValue('weeklyFreq'),
-          !!getRadioValue('sessionDur'),
-          !!getRadioValue('supervisor'),
-          !!getRadioValue('videoFeedback')
+          !!(selectedHomeFreq && selectedHomeDur),
+          !!(selectedSupervisor && getRadioValue('videoFeedback'))
         ];
         const done = checks.filter(Boolean).length;
         const pct = Math.round((done / checks.length) * 100);
@@ -1891,9 +2024,6 @@
         progressPct.textContent = `${pct}%`;
       }
 
-      // ------------------------------------------------------------------------
-      // 5. 表单事件绑定（互斥项、上限控制、即时消除报错）
-      // ------------------------------------------------------------------------
       function handleExclusiveGroup(groupName, target) {
         if (!target.checked) return;
         const all = document.querySelectorAll(`input[name="${groupName}"]`);
@@ -1906,9 +2036,9 @@
 
       function bindFormEvents() {
         childDobInput.addEventListener('change', function () {
-          const age = calculateAgeText(this.value);
-          if (age) {
-            ageBadge.textContent = age;
+          const info = calculateAgeInfo(this.value);
+          if (info) {
+            ageBadge.textContent = `${info.text}（${info.decimalYears}岁）`;
             ageBadge.classList.add('visible');
           } else {
             ageBadge.textContent = '';
@@ -1922,23 +2052,33 @@
           const target = e.target;
           if (!target) return;
 
-          if (target.name === 'bodyObs') handleExclusiveGroup('bodyObs', target);
-          if (target.name === 'equipment') handleExclusiveGroup('equipment', target);
-
-          if (target.name === 'traits') {
-            const max = ONLINE_BOOKING_CONFIG.options.traitsMax;
-            if (getCheckedValues('traits').length > max) {
+          if (target.name === 'bodyObs') {
+            handleExclusiveGroup('bodyObs', target);
+            const max = ONLINE_BOOKING_CONFIG.options.bodyObsMax;
+            if (getCheckedValues('bodyObs').length > max) {
               target.checked = false;
-              showToast(`性格与训练习惯最多选择 ${max} 项`, false);
+              showToast(`体态与动作观察最多选择 ${max} 项`, false);
               return;
             }
           }
+
+          if (target.name === 'dietStatus') handleExclusiveGroup('dietStatus', target);
+          if (target.name === 'equipment') handleExclusiveGroup('equipment', target);
 
           if (target.name === 'goals') {
             const max = ONLINE_BOOKING_CONFIG.options.goalsMax;
             if (getCheckedValues('goals').length > max) {
               target.checked = false;
-              showToast(`现阶段核心目标最多选择 ${max} 项`, false);
+              showToast(`核心定制目标最多选择 ${max} 项`, false);
+              return;
+            }
+          }
+
+          if (target.name === 'traits') {
+            const max = ONLINE_BOOKING_CONFIG.options.traitsMax;
+            if (getCheckedValues('traits').length > max) {
+              target.checked = false;
+              showToast(`性格底色最多选择 ${max} 项`, false);
               return;
             }
           }
@@ -1955,25 +2095,47 @@
       }
 
       // ------------------------------------------------------------------------
-      // 6. 手机端自定义全量漏填校验 + 84px 安全距平滑滚动
+      // 4. 全量校验（含厘米误填防呆提示）
       // ------------------------------------------------------------------------
       function validateAllRequired() {
         document.querySelectorAll('.field-group.is-error').forEach((el) => el.classList.remove('is-error'));
         const q = ONLINE_BOOKING_CONFIG.questions;
 
+        // 动态检查是否把身高按“米”填写（如 1.45）
+        const ch = parseFloat(childHeightInput.value);
+        const fh = parseFloat(fatherHeightInput.value);
+        const mh = parseFloat(motherHeightInput.value);
+
+        const errQ4 = document.getElementById('err-q4');
+        if (!isNaN(ch) && ch > 0 && ch < 3) {
+          errQ4.textContent = '孩子身高请以厘米(cm)填写，例如 145（勿填 1.45）';
+        } else {
+          errQ4.textContent = q.q4.errMsg;
+        }
+
+        const errQ5 = document.getElementById('err-q5');
+        if ((!isNaN(fh) && fh > 0 && fh < 3) || (!isNaN(mh) && mh > 0 && mh < 3)) {
+          errQ5.textContent = '父母身高请以厘米(cm)填写，例如 176 / 162（勿填 1.76）';
+        } else {
+          errQ5.textContent = q.q5.errMsg;
+        }
+
         const rules = [
           { id: 'group-q1', name: q.q1.shortName, ok: !!childNameInput.value.trim() },
           { id: 'group-q2', name: q.q2.shortName, ok: !!childDobInput.value },
           { id: 'group-q3', name: q.q3.shortName, ok: !!getRadioValue('gender') },
-          { id: 'group-q4', name: q.q4.shortName, ok: !!(childHeightInput.value.trim() && childWeightInput.value.trim()) },
-          { id: 'group-q8', name: q.q8.shortName, ok: !!safetyNoteInput.value.trim() },
-          { id: 'group-q10', name: q.q10.shortName, ok: getCheckedValues('goals').length > 0 },
-          { id: 'group-q11', name: q.q11.shortName, ok: !!getRadioValue('homeSpace') },
-          { id: 'group-q12', name: q.q12.shortName, ok: getCheckedValues('equipment').length > 0 },
-          { id: 'group-q13', name: q.q13.shortName, ok: !!getRadioValue('weeklyFreq') },
-          { id: 'group-q14', name: q.q14.shortName, ok: !!getRadioValue('sessionDur') },
-          { id: 'group-q15', name: q.q15.shortName, ok: !!getRadioValue('supervisor') },
-          { id: 'group-q16', name: q.q16.shortName, ok: !!getRadioValue('videoFeedback') }
+          { id: 'group-q4', name: q.q4.shortName, ok: isChildHwValid() },
+          { id: 'group-q5', name: q.q5.shortName, ok: isParentHeightValid() },
+          { id: 'group-q6', name: q.q6.shortName, ok: !!selectedGrowthRate },
+          { id: 'group-q7', name: q.q7.shortName, ok: selectedSports.size > 0 },
+          { id: 'group-q8', name: q.q8.shortName, ok: selectedSafetyChips.size > 0 || !!safetyNoteInput.value.trim() },
+          { id: 'group-q10', name: q.q10.shortName, ok: !!getRadioValue('sleepStatus') },
+          { id: 'group-q11', name: q.q11.shortName, ok: getCheckedValues('dietStatus').length > 0 },
+          { id: 'group-q12', name: q.q12.shortName, ok: getCheckedValues('goals').length > 0 },
+          { id: 'group-q13', name: q.q13.shortName, ok: !!getRadioValue('homeSpace') },
+          { id: 'group-q14', name: q.q14.shortName, ok: getCheckedValues('equipment').length > 0 },
+          { id: 'group-q15', name: q.q15.shortName, ok: !!(selectedHomeFreq && selectedHomeDur) },
+          { id: 'group-q17', name: q.q17.shortName, ok: !!(selectedSupervisor && getRadioValue('videoFeedback')) }
         ];
 
         const missing = rules.filter((r) => !r.ok);
@@ -1987,7 +2149,7 @@
         });
 
         const first = missing[0];
-        const countSuffix = missing.length > 1 ? `（共 ${missing.length} 项待填）` : '';
+        const countSuffix = missing.length > 1 ? `（共 ${missing.length} 项待完善）` : '';
         showToast(`请先完善：${first.name}${countSuffix}`, true);
 
         const firstEl = document.getElementById(first.id);
@@ -2002,39 +2164,8 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7. 数据采集（选填未填时返回空字符串，在长图与文本中优雅省略）
+      // 5. 数据采集与 PHV / 红绿灯 AI 预计算
       // ------------------------------------------------------------------------
-      function buildSportsString() {
-        const noneLabel = ONLINE_BOOKING_CONFIG.options.sportsNoneLabel;
-        const custom = sportsCustomInput.value.trim();
-        const parts = [];
-
-        if (selectedSports.has(noneLabel)) {
-          parts.push(noneLabel);
-        } else {
-          const list = Array.from(selectedSports);
-          if (list.length > 0) {
-            const joined = list.join('、');
-            parts.push(selectedSportFreq ? `${joined}（${selectedSportFreq}）` : joined);
-          } else if (selectedSportFreq) {
-            parts.push(selectedSportFreq);
-          }
-        }
-        if (custom) parts.push(parts.length > 0 ? `补充：${custom}` : custom);
-        return parts.join('；');
-      }
-
-      function buildPeTestString() {
-        const rope = peRopeInput.value.trim();
-        const other = peOtherInput.value.trim();
-        const statuses = Array.from(selectedPeStatus);
-        const parts = [];
-        if (rope) parts.push(`1分钟跳绳：${rope}`);
-        if (other) parts.push(`其他参考：${other}`);
-        if (statuses.length > 0) parts.push(`状态标签：${statuses.join('、')}`);
-        return parts.join('；');
-      }
-
       function collectData() {
         const now = new Date();
         const y = now.getFullYear();
@@ -2045,30 +2176,88 @@
         latestChildName = name;
 
         const dob = childDobInput.value;
-        const age = calculateAgeText(dob);
-        const dobDisplay = age ? `${dob}（${age}）` : dob;
+        const ageInfo = calculateAgeInfo(dob);
+        const dobDisplay = ageInfo ? `${dob}（${ageInfo.text}）` : dob;
+        const decimalAge = ageInfo ? ageInfo.decimalYears : '';
 
+        const gender = getRadioValue('gender');
+        const ch = parseFloat(childHeightInput.value);
+        const cw = parseFloat(childWeightInput.value);
+        const fh = parseFloat(fatherHeightInput.value);
+        const mh = parseFloat(motherHeightInput.value);
+
+        // 后台参考：遗传中位身高比例与增速预标（仅用于微信文本给教练/AI参考，不展示在家长长图上）
+        const midParental = gender === '男孩' ? (fh + mh + 13) / 2 : (fh + mh - 13) / 2;
+        const approxRatio = ((ch / midParental) * 100).toFixed(1);
+        let phvSignal = '常规发育期';
+        if (selectedGrowthRate.indexOf('猛长') !== -1 || (parseFloat(approxRatio) >= 88 && parseFloat(approxRatio) <= 95)) {
+          phvSignal = 'PHV 猛长期高敏预警（重点护膝控冲击）';
+        } else if (parseFloat(approxRatio) > 95) {
+          phvSignal = 'Post-PHV 后期（可逐步进阶力量爆发）';
+        } else {
+          phvSignal = 'Pre-PHV 前期（神经协调与动作模式黄金期）';
+        }
+
+        // 安全状态汇总与灯色
+        const safetyParts = Array.from(selectedSafetyChips);
+        const safetyExtra = safetyNoteInput.value.trim();
+        if (safetyExtra) safetyParts.push(safetyExtra);
+        const safetyStr = safetyParts.join('；');
+
+        let safetyLight = '绿灯';
+        if (safetyWarningBox.classList.contains('visible')) {
+          safetyLight = '红灯熔断预警（存在膝下/脚跟痛信号，需降冲击并排查）';
+        } else if (!selectedSafetyChips.has(ONLINE_BOOKING_CONFIG.options.safetyNoneLabel)) {
+          safetyLight = '黄灯注意（存在既往/轻度不适记录）';
+        }
+
+        // 睡眠初始灯色
+        const sleepVal = getRadioValue('sleepStatus');
+        let sleepLight = '绿灯';
+        if (sleepVal.indexOf('22:30 后') !== -1) sleepLight = '红灯';
+        else if (sleepVal.indexOf('21:30–22:30') !== -1) sleepLight = '黄灯';
+
+        // 运动与负荷
+        const sportsList = Array.from(selectedSports).join('、');
+        const weeklyLoad = weeklyLoadInput.value.trim();
+        const sportsSummary = weeklyLoad ? `${sportsList}｜排期：${weeklyLoad}` : sportsList;
+
+        // 器材
         const equipList = getCheckedValues('equipment');
         const equipOther = equipOtherInput.value.trim();
         const equipStr = equipOther ? `${equipList.join('、')}；补充：${equipOther}` : equipList.join('、');
 
+        // 居家节奏
+        const homeTime = homeTimeInput.value.trim();
+        const scheduleStr = homeTime
+          ? `${selectedHomeFreq} · ${selectedHomeDur}（偏好：${homeTime}）`
+          : `${selectedHomeFreq} · ${selectedHomeDur}`;
+
         return {
           dateStr: `${y}.${m}.${d}`,
           childName: name,
-          gender: getRadioValue('gender'),
+          gender,
           dob: dobDisplay,
-          hw: `${childHeightInput.value.trim()} cm / ${childWeightInput.value.trim()} kg`,
-          sports: buildSportsString(),
-          peTest: buildPeTestString(),
+          decimalAge,
+          hw: `${ch} cm / ${cw} kg`,
+          parentH: `父 ${fh} cm / 母 ${mh} cm`,
+          growthRate: selectedGrowthRate,
+          approxRatio,
+          phvSignal,
+          sportsSummary,
+          safety: safetyStr,
+          safetyLight,
           bodyObs: getCheckedValues('bodyObs').join('；'),
-          safety: safetyNoteInput.value.trim(),
-          traits: getCheckedValues('traits').join('；'),
+          peRef: peRefInput.value.trim(),
+          sleepStatus: sleepVal,
+          sleepLight,
+          dietStatus: getCheckedValues('dietStatus').join('；'),
           goals: getCheckedValues('goals').join('；'),
           homeSpace: getRadioValue('homeSpace'),
           equipment: equipStr,
-          weeklyFreq: getRadioValue('weeklyFreq'),
-          sessionDur: getRadioValue('sessionDur'),
-          supervisor: getRadioValue('supervisor'),
+          homeSchedule: scheduleStr,
+          traits: getCheckedValues('traits').join('；'),
+          supervisor: selectedSupervisor,
           videoFeedback: getRadioValue('videoFeedback'),
           extraNotes: extraNotesInput.value.trim()
         };
@@ -2082,9 +2271,11 @@
             title: s.s1.title,
             en: s.s1.en,
             rows: [
-              ['孩子姓名', `${data.childName}（${data.gender}）`],
+              ['孩子档案', `${data.childName}（${data.gender}）`],
               ['出生日期', data.dob],
-              ['身高体重', data.hw]
+              ['身高体重', data.hw],
+              ['父母身高', data.parentH],
+              ['半年增速', data.growthRate]
             ]
           },
           {
@@ -2092,10 +2283,10 @@
             title: s.s2.title,
             en: s.s2.en,
             rows: [
-              ['在学运动', data.sports],
-              ['基础体测', data.peTest],
-              ['日常观察', data.bodyObs],
-              ['安全确认', data.safety]
+              ['运动负荷', data.sportsSummary],
+              ['安全排查', data.safety],
+              ['体态观察', data.bodyObs],
+              ['体测参考', data.peRef]
             ]
           },
           {
@@ -2103,8 +2294,8 @@
             title: s.s3.title,
             en: s.s3.en,
             rows: [
-              ['性格习惯', data.traits],
-              ['核心目标', data.goals]
+              ['睡眠状态', data.sleepStatus],
+              ['饮食习惯', data.dietStatus]
             ]
           },
           {
@@ -2112,10 +2303,10 @@
             title: s.s4.title,
             en: s.s4.en,
             rows: [
+              ['核心目标', data.goals],
               ['居家空间', data.homeSpace],
               ['现有器材', data.equipment],
-              ['每周频次', data.weeklyFreq],
-              ['单次时长', data.sessionDur]
+              ['居家节奏', data.homeSchedule]
             ]
           },
           {
@@ -2123,31 +2314,32 @@
             title: s.s5.title,
             en: s.s5.en,
             rows: [
-              ['陪伴监督', data.supervisor],
-              ['视频回传', data.videoFeedback],
-              ['补充细节', data.extraNotes]
+              ['性格底色', data.traits],
+              ['陪伴家长', data.supervisor],
+              ['视频配合', data.videoFeedback],
+              ['奖励补充', data.extraNotes]
             ]
           }
         ];
 
-        // 优雅省略未填写的选填项
         return rawSections.map((sec) => ({
           ...sec,
           rows: sec.rows.filter((r) => r[1] && String(r[1]).trim() !== '')
         })).filter((sec) => sec.rows.length > 0);
       }
 
+      // 生成直连 AI 诊断工作流的结构化微信文本
       function buildWeChatText(data) {
         const cfg = ONLINE_BOOKING_CONFIG;
         const sections = buildStructuredSections(data);
         const lines = [
-          `📋【${cfg.brandTitle} · 课前建档表】`,
+          `📋【${cfg.brandTitle} · 课前评估建档】`,
           `建档日期：${data.dateStr}`,
           `————————————`
         ];
 
         sections.forEach((sec, idx) => {
-          lines.push(`${sec.num}｜${sec.title}`);
+          lines.push(`■ ${sec.num} ${sec.title}`);
           sec.rows.forEach((row) => {
             lines.push(`• ${row[0]}：${row[1]}`);
           });
@@ -2155,15 +2347,21 @@
         });
 
         lines.push(
+          ``,
           `————————————`,
-          cfg.footerLine1,
-          cfg.footerLine2
+          `【教练后台自动预标（供 4D 蓝图参考）】`,
+          `• 精确年龄：${data.decimalAge ? data.decimalAge + '岁' : '待核'}｜当前/靶身高比：约 ${data.approxRatio}%`,
+          `• PHV 发育信号：${data.phvSignal}`,
+          `• 安全状态灯：${data.safetyLight}`,
+          `• 初始睡眠灯：${data.sleepLight}`,
+          `————————————`,
+          cfg.footerLine1
         );
         return lines.join('\n');
       }
 
       // ------------------------------------------------------------------------
-      // 8. 纯原生 HTML5 Canvas 绘制 900px 高清杂志风建档长图
+      // 6. 纯原生 HTML5 Canvas 绘制 900px 高清米白暖金建档长图
       // ------------------------------------------------------------------------
       function wrapCanvasText(ctx, text, maxWidth) {
         const chars = String(text || '').split('');
@@ -2205,39 +2403,40 @@
         const cardW = W - cardX * 2;
         const pad = 40;
         const innerW = cardW - pad * 2;
-        const labelW = 140;
+        const labelW = 132;
         const gap = 18;
         const valueW = innerW - labelW - gap;
-        const lineHeight = 35;
+        const lineHeight = 34;
 
         const sections = buildStructuredSections(data);
         const ctx = cardCanvas.getContext('2d');
-        const valueFont = '22.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+        const valueFont = '22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
         ctx.font = valueFont;
 
-        // 精准预计算高度，杜绝文字截断
-        const headerH = 270;
-        let bodyH = 20;
+        // 精准预计算高度
+        const bodyStartY = 336;
+        let bodyH = 0;
         sections.forEach((sec) => {
-          bodyH += 58;
+          bodyH += 56;
           sec.rows.forEach((row) => {
             row._lines = wrapCanvasText(ctx, row[1], valueW);
-            bodyH += Math.max(1, row._lines.length) * lineHeight + 20;
+            bodyH += Math.max(1, row._lines.length) * lineHeight + 18;
           });
-          bodyH += 20;
+          bodyH += 18;
         });
 
-        const footerH = 148;
-        const totalH = 34 + headerH + bodyH + footerH + 34;
+        const nextStepH = 88;
+        const footerH = 130;
+        const totalH = bodyStartY + bodyH + nextStepH + footerH + 34;
 
         cardCanvas.width = W;
         cardCanvas.height = totalH;
 
-        // 1. 暖米白页面底色
+        // 1. 米白底色
         ctx.fillStyle = '#F7F6F3';
         ctx.fillRect(0, 0, W, totalH);
 
-        // 2. 纯白主卡片底板
+        // 2. 纯白主卡片
         ctx.save();
         ctx.shadowColor = 'rgba(26, 26, 26, 0.06)';
         ctx.shadowBlur = 24;
@@ -2257,19 +2456,18 @@
         ctx.fillStyle = '#A88D6B';
         ctx.fill();
 
-        // 3. 顶部纯文字杂志页眉
-        let y = 98;
+        // 3. 页眉
+        let y = 96;
         ctx.textAlign = 'center';
         ctx.fillStyle = '#1A1A1A';
-        ctx.font = '700 34px "Songti SC", "STSong", Georgia, serif';
+        ctx.font = '700 33px "Songti SC", "STSong", Georgia, serif';
         ctx.fillText(cfg.brandTitle, W / 2, y);
 
-        y += 38;
+        y += 34;
         ctx.fillStyle = '#A88D6B';
-        ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
-        ctx.fillText(cfg.brandEn.split('').join(' '), W / 2, y);
+        ctx.font = '500 13.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+        ctx.fillText(cfg.brandEn, W / 2, y);
 
-        // 短金分割线
         y += 22;
         ctx.strokeStyle = '#A88D6B';
         ctx.lineWidth = 1.5;
@@ -2280,8 +2478,8 @@
 
         y += 38;
         ctx.fillStyle = '#1A1A1A';
-        ctx.font = '600 23px "Songti SC", "STSong", Georgia, serif';
-        ctx.fillText('线上 1v1 深度定制课前建档卡', W / 2, y);
+        ctx.font = '600 22px "Songti SC", "STSong", Georgia, serif';
+        ctx.fillText('【测 · 练 · 养 · 控】课前专属评估建档卡', W / 2, y);
 
         y += 20;
         const dateBadge = `建档日期：${data.dateStr}`;
@@ -2293,26 +2491,25 @@
         ctx.fillStyle = '#8C7252';
         ctx.fillText(dateBadge, W / 2, y + 24);
 
-        y += 58;
+        // 页眉分割线
         ctx.strokeStyle = '#E8E4DC';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(cardX + pad, y);
-        ctx.lineTo(cardX + cardW - pad, y);
+        ctx.moveTo(cardX + pad, 298);
+        ctx.lineTo(cardX + cardW - pad, 298);
         ctx.stroke();
 
-        y += 38;
-
-        // 4. 绘制 5 大分区
+        // 4. 绘制 5 大模块
+        y = bodyStartY;
         ctx.textAlign = 'left';
         sections.forEach((sec) => {
           ctx.fillStyle = '#A88D6B';
-          ctx.font = '700 23px "Songti SC", Georgia, serif';
+          ctx.font = '700 22px "Songti SC", Georgia, serif';
           ctx.fillText(sec.num, cardX + pad, y);
 
           ctx.fillStyle = '#1A1A1A';
-          ctx.font = '600 21px "Songti SC", "STSong", "PingFang SC", sans-serif';
-          ctx.fillText(`${sec.title} · ${sec.en}`, cardX + pad + 38, y);
+          ctx.font = '600 20.5px "Songti SC", "STSong", "PingFang SC", sans-serif';
+          ctx.fillText(`${sec.title} · ${sec.en}`, cardX + pad + 36, y);
 
           y += 14;
           ctx.strokeStyle = '#F0ECE4';
@@ -2322,11 +2519,11 @@
           ctx.lineTo(cardX + cardW - pad, y);
           ctx.stroke();
 
-          y += 36;
+          y += 42;
 
           sec.rows.forEach((row) => {
             ctx.fillStyle = '#6B665F';
-            ctx.font = '21px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+            ctx.font = '20.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
             ctx.fillText(row[0], cardX + pad, y);
 
             ctx.fillStyle = '#1A1A1A';
@@ -2335,15 +2532,25 @@
               ctx.fillText(ln, cardX + pad + labelW + gap, y + idx * lineHeight);
             });
 
-            y += Math.max(1, row._lines.length) * lineHeight + 20;
+            y += Math.max(1, row._lines.length) * lineHeight + 18;
           });
 
           y += 18;
         });
 
-        // 5. 统一 Slogan 底部落款区
-        const footTop = totalH - 34 - footerH;
-        drawRoundedRect(ctx, cardX + pad, footTop + 8, cardW - pad * 2, footerH - 28, 14);
+        // 5. 下一步 YMS 提示条
+        drawRoundedRect(ctx, cardX + pad, y - 6, cardW - pad * 2, 70, 12);
+        ctx.fillStyle = '#F5EFE6';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#8C7252';
+        ctx.font = '600 18.5px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText('下一步：请按《Leo-YMS 家庭动作筛查指南》拍摄 6 项视频发给 Leo 教练', W / 2, y + 36);
+
+        y += nextStepH;
+
+        // 6. 统一极简落款区
+        drawRoundedRect(ctx, cardX + pad, y, cardW - pad * 2, footerH - 22, 14);
         ctx.fillStyle = '#F7F6F3';
         ctx.fill();
         ctx.strokeStyle = '#E8E4DC';
@@ -2353,17 +2560,17 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#1A1A1A';
         ctx.font = '600 22px "Songti SC", "STSong", Georgia, serif';
-        ctx.fillText(cfg.footerLine1, W / 2, footTop + 54);
+        ctx.fillText(cfg.footerLine1, W / 2, y + 46);
 
         ctx.fillStyle = '#8C7252';
-        ctx.font = '500 18px -apple-system, "PingFang SC", sans-serif';
-        ctx.fillText(cfg.footerLine2, W / 2, footTop + 92);
+        ctx.font = '500 17.5px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText(cfg.footerLine2, W / 2, y + 82);
 
         return cardCanvas.toDataURL('image/png');
       }
 
       // ------------------------------------------------------------------------
-      // 9. 提交表单、一键复制文字与弹窗交互
+      // 7. 提交与弹窗交互
       // ------------------------------------------------------------------------
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -2393,7 +2600,7 @@
         if (!latestSummaryText) return;
 
         const onSuccess = () => {
-          showToast('已复制建档文字，直接粘贴发给 Leo 教练即可', false);
+          showToast('已复制建档文字，直接去微信粘贴发给 Leo 教练即可', false);
           copyTextBtn.textContent = '✓ 已复制，去微信粘贴发送';
           clearTimeout(copyResetTimer);
           copyResetTimer = setTimeout(() => {
@@ -2421,7 +2628,7 @@
           }
           document.body.removeChild(ta);
           if (ok) onSuccess();
-          else showToast('请直接长按上方图片转发给 Leo 教练', false);
+          else showToast('请直接长按下方图片转发给 Leo 教练', false);
         };
 
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -2433,25 +2640,24 @@
 
       secondaryActionBtn.addEventListener('click', function () {
         if (isWeChat) {
-          resultModal.scrollTo({ top: 0, behavior: 'smooth' });
+          resultModal.scrollTo({ top: 140, behavior: 'smooth' });
           wechatGuideBanner.classList.remove('pulse');
           void wechatGuideBanner.offsetWidth;
           wechatGuideBanner.classList.add('pulse');
-          showToast('请长按上方建档卡图片，点击「发送给朋友」即可一步直发', false);
+          showToast('请长按下方建档卡图片，点击「发送给朋友」即可一步直发', false);
         } else {
           if (!resultCardImg.src) return;
           const safeName = (latestChildName || '学员').replace(/[\\/:*?"<>|]/g, '');
           const link = document.createElement('a');
           link.href = resultCardImg.src;
-          link.download = `Leo线上定制建档_${safeName}.png`;
+          link.download = `Leo4D体能建档_${safeName}.png`;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast('已开始保存专属线上建档卡（PNG）', false);
+          showToast('已开始保存专属 4D 建档卡（PNG）', false);
         }
       });
 
-      // 启动初始化
       initUI();
       bindFormEvents();
     })();
